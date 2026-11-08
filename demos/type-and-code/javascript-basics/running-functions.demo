@@ -1,0 +1,96 @@
+=== TITLE ===
+Running functions
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Change me!</div>
+
+	<button class="clicky">Click me</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 60px;
+	margin: 40px;
+}
+.clicky {
+	margin: 40px;
+	font-size: 40px;
+}
+.some-class {
+	font-family: sans-serif;
+	background-color: red;
+}
+=== FILE script.js ===
+function doSomething() {
+	let elmnt = document.querySelector("#myElement");
+	elmnt.classList.toggle('some-class');
+}
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// This time, we’re targeting a class, not an ID
+
+// let btn = document.querySelector('.clicky');
+
+// ——————————————————————
+
+// Triggering on click
+
+// btn.addEventListener('click', doSomething);
+
+// ——————————————————————
+
+// Triggering after a delay
+
+// setTimeout(doSomething, 1000)
+
+// ——————————————————————
+
+// Triggering repeatedly
+
+// setInterval(doSomething, 1000)
+=== INFO ===
+For more information about mouse event listeners, read [this article](https://www.w3schools.com/js/js_events_mouse.asp)

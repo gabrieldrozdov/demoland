@@ -1,0 +1,94 @@
+=== TITLE ===
+Example: pop on hover
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Run your mouse over these letters!</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-family: sans-serif;
+	font-weight: bold;
+	font-size: 80px;
+	line-height: 1.2;
+	margin: 40px;
+}
+.letter {
+	display: inline-block;
+	white-space: pre;
+}
+
+@keyframes pop {
+	0% {
+		transform: scale(1) rotate(0deg);
+	}
+	50% {
+		transform: scale(1.6) rotate(-15deg);
+	}
+	100% {
+		transform: scale(1) rotate(0deg);
+	}
+}
+.popping {
+	animation: pop 0.4s ease-out;
+}
+=== FILE script.js ===
+function randomBetween(min, max) {
+	return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function splitLetters() {
+	let elmnt = document.querySelector("#myElement");
+	let characters = elmnt.textContent.split("");
+	elmnt.innerHTML = "";
+	characters.forEach(function(character) {
+		elmnt.innerHTML += `<span class="letter">${character}</span>`;
+	});
+}
+
+splitLetters();
+
+document.querySelectorAll(".letter").forEach(function(letter) {
+	letter.addEventListener('mouseenter', function() {
+		letter.classList.add("popping");
+		letter.style.color = `hsl(${randomBetween(0, 360)}, 100%, 45%)`;
+	});
+	letter.addEventListener('animationend', function() {
+		letter.classList.remove("popping");
+	});
+});

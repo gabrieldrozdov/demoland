@@ -1,0 +1,118 @@
+=== TITLE ===
+Functions with arguments
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Change me!</div>
+
+	<button class="clicky">Click me</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 60px;
+	margin: 40px;
+}
+.clicky {
+	margin: 40px;
+	font-size: 40px;
+}
+=== FILE script.js ===
+// newText is a placeholder (a parameter)
+// It becomes whatever value we pass in when we run the function
+function changeText(newText) {
+	let elmnt = document.querySelector("#myElement");
+	elmnt.textContent = newText;
+}
+
+// Functions can take multiple arguments, separated by commas
+function changeStyle(size, color) {
+	let elmnt = document.querySelector("#myElement");
+	elmnt.style.fontSize = size;
+	elmnt.style.color = color;
+}
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Passing in an argument
+
+// changeText("Hello world!");
+// changeText("Goodbye world!");
+
+// ——————————————————————
+
+// Passing in multiple arguments (order matters!)
+
+// changeStyle("100px", "red");
+// changeStyle("blue", "20px");
+
+// ——————————————————————
+
+// Arguments can be variables too
+
+// let message = "I came from a variable!";
+// changeText(message);
+
+// ——————————————————————
+
+// Using arguments with event listeners
+
+// let btn = document.querySelector('.clicky');
+
+// This runs the function right away, not on click!
+// btn.addEventListener('click', changeText("Clicked!"));
+
+// Instead, wrap it inside another function
+// btn.addEventListener('click', function() {
+// 	changeText("Clicked!");
+// });
+
+// Arrow functions are a shorter way to write the same thing
+// You’ll see these a lot in code written by other people (and AI!)
+// btn.addEventListener('click', () => {
+// 	changeText("Clicked!");
+// });
+=== INFO ===
+For more information about function parameters and arguments, read [this article](https://www.w3schools.com/js/js_function_parameters.asp)

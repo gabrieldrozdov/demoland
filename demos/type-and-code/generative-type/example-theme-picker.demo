@@ -1,0 +1,112 @@
+=== TITLE ===
+Example: theme picker
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<h1>Theme picker</h1>
+	<p>Every color and size on this page comes from a CSS variable. Changing one variable changes everything that uses it.</p>
+
+	<div class="controls">
+		<button class="light">Light</button>
+		<button class="dark">Dark</button>
+		<button class="retro">Retro</button>
+		<label>Size <input type="range" id="sizeSlider" min="24" max="120" value="60"></label>
+	</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+:root {
+	--bg: white;
+	--text: black;
+	--accent: blue;
+	--size: 60px;
+}
+
+body {
+	font-family: sans-serif;
+	min-height: 100dvh;
+	padding: 40px;
+	background-color: var(--bg);
+	color: var(--text);
+}
+h1 {
+	font-size: var(--size);
+	color: var(--accent);
+}
+p {
+	font-size: 20px;
+	max-width: 600px;
+	margin: 20px 0px 40px;
+}
+.controls {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+button {
+	font-size: 16px;
+	padding: 10px 20px;
+	color: var(--bg);
+	background-color: var(--accent);
+	border: none;
+}
+=== FILE script.js ===
+let root = document.querySelector(":root");
+let lightBtn = document.querySelector(".light");
+let darkBtn = document.querySelector(".dark");
+let retroBtn = document.querySelector(".retro");
+let sizeSlider = document.querySelector("#sizeSlider");
+
+function setTheme(bg, text, accent) {
+	root.style.setProperty("--bg", bg);
+	root.style.setProperty("--text", text);
+	root.style.setProperty("--accent", accent);
+}
+
+lightBtn.addEventListener('click', function() {
+	setTheme("white", "black", "blue");
+});
+darkBtn.addEventListener('click', function() {
+	setTheme("black", "white", "hotpink");
+});
+retroBtn.addEventListener('click', function() {
+	setTheme("bisque", "saddlebrown", "darkorange");
+});
+
+sizeSlider.addEventListener('input', function() {
+	root.style.setProperty("--size", `${sizeSlider.value}px`);
+});

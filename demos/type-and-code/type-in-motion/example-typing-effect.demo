@@ -1,0 +1,92 @@
+=== TITLE ===
+Example: typing effect
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<p id="line"><span id="text"></span><span class="cursor">|</span></p>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: monospace;
+	min-height: 100dvh;
+	padding: 40px;
+}
+#line {
+	font-size: 48px;
+}
+
+/* The cursor blinks forever, all in CSS */
+@keyframes blink {
+	0% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+.cursor {
+	animation: blink 0.5s infinite alternate;
+}
+=== FILE script.js ===
+let phrases = ["Hello there.", "I’m typing this one letter at a time.", "Then I start over."];
+let text = document.querySelector("#text");
+let current = 0;
+
+function typePhrase(phrase) {
+	let count = 0;
+	let timer = setInterval(function() {
+		count = count + 1;
+		text.textContent = phrase.slice(0, count);
+
+		// Once the whole phrase is showing, stop typing and wait before the next one
+		if (count >= phrase.length) {
+			clearInterval(timer);
+			setTimeout(nextPhrase, 1500);
+		}
+	}, 70);
+}
+
+function nextPhrase() {
+	current = current + 1;
+	if (current >= phrases.length) {
+		current = 0;
+	}
+	typePhrase(phrases[current]);
+}
+
+typePhrase(phrases[current]);

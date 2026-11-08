@@ -1,0 +1,86 @@
+=== TITLE ===
+Example: keyboard type tester
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import a variable font from Google Fonts -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<p id="values"></p>
+	<div id="word">Hamburgefonstiv</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: "Inter", sans-serif;
+	min-height: 100dvh;
+	padding: 40px;
+}
+#values {
+	font-size: 14px;
+	opacity: 0.5;
+	margin-bottom: 40px;
+}
+#word {
+	line-height: 1.1;
+}
+=== FILE script.js ===
+let word = document.querySelector("#word");
+let values = document.querySelector("#values");
+let size = 100;
+let weight = 400;
+
+function update() {
+	word.style.fontSize = `${size}px`;
+	word.style.fontWeight = weight;
+	values.textContent = `Size: ${size}px / Weight: ${weight} (click here, then use the arrow keys)`;
+}
+
+document.addEventListener('keydown', function(event) {
+	if (event.key == "ArrowUp") {
+		size = size + 10;
+	} else if (event.key == "ArrowDown" && size > 10) {
+		size = size - 10;
+	} else if (event.key == "ArrowRight" && weight < 900) {
+		weight = weight + 100;
+	} else if (event.key == "ArrowLeft" && weight > 100) {
+		weight = weight - 100;
+	}
+	update();
+});
+
+update();

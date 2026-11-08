@@ -1,0 +1,131 @@
+=== TITLE ===
+Randomization
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Random!</div>
+
+	<button class="clicky">Randomize</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	display: inline-block;
+	font-size: 60px;
+	margin: 40px;
+}
+.clicky {
+	display: block;
+	margin: 40px;
+	font-size: 40px;
+}
+=== FILE script.js ===
+// Math.random() gives a random decimal between 0 and 1 (but never exactly 1)
+let rand1 = Math.random();
+
+// Multiply it to stretch the range, like between 0 and 100
+let rand2 = Math.random() * 100;
+
+// Rounding
+let round1 = Math.round(4.6); // to the nearest whole number: 5
+let round2 = Math.floor(4.6); // always down: 4
+let round3 = Math.ceil(4.2); // always up: 5
+let round4 = Math.round(4.567 * 10) / 10; // to 1 decimal place: 4.6
+
+// A random whole number from 0 to 9
+let rand3 = Math.floor(Math.random() * 10);
+
+// A random whole number between a min and a max (including both)
+// You don’t need to memorize the math inside! Just copy this function into any project that needs it
+// return sends a value back out of the function, so we can store it in a variable
+function randomBetween(min, max) {
+	return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+let rand4 = randomBetween(1, 6); // Roll a die!
+let rand5 = randomBetween(50, 200); // A random font size?
+
+console.log(rand1, rand2, rand3, rand4, rand5);
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Random font size
+
+// let elmnt = document.querySelector("#myElement");
+// elmnt.style.fontSize = `${randomBetween(20, 200)}px`;
+
+// ——————————————————————
+
+// Random rotation
+
+// elmnt.style.transform = `rotate(${randomBetween(-45, 45)}deg)`;
+
+// ——————————————————————
+
+// Random color (hue goes from 0 to 360 around the color wheel)
+
+// elmnt.style.color = `hsl(${randomBetween(0, 360)}, 100%, 50%)`;
+
+// ——————————————————————
+
+// Randomizing on click
+
+// let btn = document.querySelector('.clicky');
+// btn.addEventListener('click', function() {
+// 	elmnt.style.fontSize = `${randomBetween(20, 200)}px`;
+// 	elmnt.style.color = `hsl(${randomBetween(0, 360)}, 100%, 50%)`;
+// });
+
+// ——————————————————————
+
+// Random chance: this runs about half the time
+
+// if (Math.random() < 0.5) {
+// 	elmnt.textContent = "Heads!";
+// } else {
+// 	elmnt.textContent = "Tails!";
+// }
+=== INFO ===
+For more information about randomization, read [this article](https://www.w3schools.com/js/js_random.asp)

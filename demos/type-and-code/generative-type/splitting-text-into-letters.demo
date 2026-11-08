@@ -1,0 +1,128 @@
+=== TITLE ===
+Splitting text into letters
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Hello world!</div>
+
+	<button class="clicky">Randomize</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 80px;
+	margin: 40px;
+}
+.clicky {
+	margin: 40px;
+	font-size: 40px;
+}
+
+/* inline-block lets us rotate each letter, and pre keeps the spaces from disappearing */
+.letter {
+	display: inline-block;
+	white-space: pre;
+}
+=== FILE script.js ===
+function randomBetween(min, max) {
+	return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// Wrap every letter in its own span, so we can style each one separately
+function splitLetters() {
+	let elmnt = document.querySelector("#myElement");
+	let characters = elmnt.textContent.split("");
+	elmnt.innerHTML = "";
+	characters.forEach(function(character) {
+		elmnt.innerHTML += `<span class="letter">${character}</span>`;
+	});
+}
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// What split does: it breaks a string into an array
+
+// console.log("Hello world!".split(""));
+// console.log("Hello world!".split(" "));
+
+// ——————————————————————
+
+// Splitting the letters
+// It looks the same, but every letter is now its own element!
+
+// splitLetters();
+
+// ——————————————————————
+
+// Styling every letter randomly
+
+// let letters = document.querySelectorAll(".letter");
+// letters.forEach(function(letter) {
+// 	letter.style.fontSize = `${randomBetween(40, 120)}px`;
+// 	letter.style.transform = `rotate(${randomBetween(-20, 20)}deg)`;
+// });
+
+// ——————————————————————
+
+// Styling certain letters with conditionals
+
+// letters.forEach(function(letter) {
+// 	if (letter.textContent == "o") {
+// 		letter.style.color = "red";
+// 	}
+// });
+
+// ——————————————————————
+
+// Re-randomizing on click
+
+// let btn = document.querySelector('.clicky');
+// btn.addEventListener('click', function() {
+// 	letters.forEach(function(letter) {
+// 		letter.style.color = `hsl(${randomBetween(0, 360)}, 100%, 50%)`;
+// 	});
+// });
+=== INFO ===
+For more information about splitting strings, read [this article](https://www.w3schools.com/jsref/jsref_split.asp)

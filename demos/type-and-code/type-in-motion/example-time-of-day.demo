@@ -1,0 +1,105 @@
+=== TITLE ===
+Example: time of day
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<h1 id="greeting"></h1>
+
+	<label>Pretend it’s <input type="range" id="hourSlider" min="0" max="23"> <span id="hourLabel"></span></label>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+:root {
+	--bg: white;
+	--text: black;
+	--font: serif;
+}
+
+body {
+	min-height: 100dvh;
+	padding: 40px;
+	background-color: var(--bg);
+	color: var(--text);
+	transition: background-color 0.5s, color 0.5s;
+}
+#greeting {
+	font-family: var(--font);
+	font-size: 100px;
+	font-weight: normal;
+	line-height: 1.1;
+	margin-bottom: 40px;
+}
+label {
+	font-family: sans-serif;
+	font-size: 16px;
+}
+=== FILE script.js ===
+let root = document.querySelector(":root");
+let greeting = document.querySelector("#greeting");
+let hourSlider = document.querySelector("#hourSlider");
+let hourLabel = document.querySelector("#hourLabel");
+
+function setTheme(text, bg, color, font) {
+	greeting.textContent = text;
+	root.style.setProperty("--bg", bg);
+	root.style.setProperty("--text", color);
+	root.style.setProperty("--font", font);
+}
+
+function update(hour) {
+	hourLabel.textContent = `${hour}:00`;
+
+	if (hour < 6) {
+		setTheme("Go to sleep.", "midnightblue", "lightsteelblue", "serif");
+	} else if (hour < 12) {
+		setTheme("Good morning!", "lightyellow", "darkorange", "cursive");
+	} else if (hour < 18) {
+		setTheme("Good afternoon!", "skyblue", "white", "sans-serif");
+	} else {
+		setTheme("Good evening.", "indigo", "pink", "Georgia");
+	}
+}
+
+// The slider lets us try out other times of day
+hourSlider.addEventListener('input', function() {
+	update(hourSlider.value);
+});
+
+// Start with the real time
+let hour = new Date().getHours();
+hourSlider.value = hour;
+update(hour);

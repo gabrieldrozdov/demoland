@@ -1,0 +1,92 @@
+=== TITLE ===
+Template literals
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Change me!</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 24px;
+	margin: 40px;
+}
+=== FILE script.js ===
+let word = "Type";
+let size = 100;
+
+// Adding strings together (concatenation) gets messy fast
+let str1 = "The word is " + word + " and the size is " + size + "px.";
+
+// Template literals use backticks (`) instead of quotes
+// Anything inside ${} gets swapped out for its value
+let str2 = `The word is ${word} and the size is ${size}px.`;
+
+// You can do math inside ${} too
+let str3 = `Double the size is ${size * 2}px.`;
+
+// Template literals can also span multiple lines
+let str4 = `<h1>${word}</h1>
+<p>This is some HTML!</p>`;
+
+console.log(str1);
+console.log(str2);
+console.log(str3);
+console.log(str4);
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Changing CSS with template literals
+
+// let myElement = document.querySelector("#myElement");
+// myElement.style.fontSize = `${size}px`;
+
+// ——————————————————————
+
+// Changing HTML with template literals
+
+// myElement.innerHTML = str4;
+=== INFO ===
+For more information about template literals, read [this article](https://www.w3schools.com/js/js_string_templates.asp)

@@ -1,0 +1,97 @@
+=== TITLE ===
+Example: typewriter
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<p class="hint">Click here, then start typing!</p>
+
+	<div id="output"></div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: serif;
+	min-height: 100dvh;
+	padding: 40px;
+}
+.hint {
+	font-family: sans-serif;
+	font-size: 14px;
+	opacity: 0.5;
+	margin-bottom: 40px;
+}
+#output {
+	font-size: 80px;
+	line-height: 1.2;
+}
+
+/* Each new letter drops in from above */
+@keyframes drop {
+	0% {
+		opacity: 0;
+		translate: 0px -60px;
+	}
+	100% {
+		opacity: 1;
+		translate: 0px 0px;
+	}
+}
+.letter {
+	display: inline-block;
+	white-space: pre;
+	animation: drop 0.3s ease-out;
+}
+=== FILE script.js ===
+function randomBetween(min, max) {
+	return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+let output = document.querySelector("#output");
+
+document.addEventListener('keydown', function(event) {
+	if (event.key.length == 1) {
+		// insertAdjacentHTML adds HTML to the end without rebuilding what’s already there
+		// (+= would rebuild every letter, so they would all replay their animation)
+		output.insertAdjacentHTML('beforeend', `<span class="letter" style="rotate: ${randomBetween(-10, 10)}deg;">${event.key}</span>`);
+	} else if (event.key == "Backspace") {
+		let letters = document.querySelectorAll(".letter");
+		if (letters.length > 0) {
+			// remove() takes an element off the page
+			letters[letters.length - 1].remove();
+		}
+	}
+});

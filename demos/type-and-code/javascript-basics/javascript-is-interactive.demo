@@ -1,0 +1,69 @@
+=== TITLE ===
+JavaScript is interactive
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": false
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<!-- Visible HTML content -->
+	<div id="myElement" class="txt">
+		Hello world!
+	</div>
+	
+	<button id="myButton" class="btn">
+		This does something if you click it.
+	</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+.txt {
+	font-size: 40px;
+	font-family: sans-serif;
+	margin: 40px;
+}
+.btn {
+	margin: 40px;
+	padding: 20px;
+	font-size: 24px;
+	font-family: sans-serif;
+}
+=== FILE script.js ===
+function doSomething() {
+	let myElement = document.querySelector("#myElement");
+	myElement.textContent = "JavaScript is pretty different from HTML and CSS, but it makes extensive use of HTML and CSS.";
+}
+
+let myButton = document.querySelector("#myButton");
+myButton.addEventListener('click', doSomething);

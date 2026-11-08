@@ -1,0 +1,107 @@
+=== TITLE ===
+Example: hover previews
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import a variable font from Google Fonts -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="options"></div>
+	<div id="specimen">Hamburgefonstiv</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: "Inter", sans-serif;
+	padding: 40px;
+}
+#options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 40px;
+}
+.option {
+	font-size: 16px;
+	padding: 10px 20px;
+	border: 1px solid black;
+	cursor: pointer;
+}
+.option:hover {
+	background-color: black;
+	color: white;
+}
+#specimen {
+	font-size: 100px;
+	line-height: 1.1;
+	transition: 0.3s;
+}
+=== FILE script.js ===
+let specimen = document.querySelector("#specimen");
+let options = document.querySelector("#options");
+
+let styles = [
+	{ name: "Thin", weight: 100, italic: false, spacing: 0 },
+	{ name: "Regular", weight: 400, italic: false, spacing: 0 },
+	{ name: "Black", weight: 900, italic: false, spacing: 0 },
+	{ name: "Italic", weight: 400, italic: true, spacing: 0 },
+	{ name: "Wide", weight: 300, italic: false, spacing: 0.3 },
+	{ name: "Tight", weight: 800, italic: false, spacing: -0.06 }
+];
+
+function applyStyle(style) {
+	specimen.style.fontWeight = style.weight;
+	specimen.style.letterSpacing = `${style.spacing}em`;
+	if (style.italic) {
+		specimen.style.fontStyle = "italic";
+	} else {
+		specimen.style.fontStyle = "normal";
+	}
+}
+
+// Make an option for every style
+styles.forEach(function(style) {
+	options.innerHTML += `<span class="option">${style.name}</span>`;
+});
+
+// mouseenter happens when the mouse moves onto an element
+// The options are in the same order as the styles, so option i shows style i
+document.querySelectorAll(".option").forEach(function(option, i) {
+	option.addEventListener('mouseenter', function() {
+		applyStyle(styles[i]);
+	});
+});

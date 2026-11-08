@@ -1,0 +1,80 @@
+=== TITLE ===
+JavaScript can make art
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": false
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<!-- Visible HTML content -->
+	<div id="container"></div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#container {
+	width: 100vw;
+	height: 100dvh;
+	position: relative;
+}
+.floater {
+	position: absolute;
+	transition: .2s;
+}
+=== FILE script.js ===
+function generateFloaters() {
+	let temp = '';
+	for (let i=0; i<20; i++) {
+		temp += `<div class="floater"></div>`;
+	}
+	document.querySelector('#container').innerHTML = temp;
+}
+
+function animateFloaters() {
+	for (let floater of document.querySelectorAll('.floater')) {
+		floater.style.left = `${Math.random()*100}vw`;
+		floater.style.top = `${Math.random()*100}vh`;
+		floater.style.width = `${Math.random()*20}vw`;
+		floater.style.height = `${Math.random()*20}vh`;
+		floater.style.borderRadius = `${Math.random()*50}%`;
+		floater.style.transition = `${Math.random()}s`;
+
+		let red = Math.round(Math.random()*255);
+		let green = Math.round(Math.random()*255);
+		let blue = Math.round(Math.random()*255);
+		floater.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
+	}
+}
+
+generateFloaters();
+setInterval(animateFloaters, 1000);

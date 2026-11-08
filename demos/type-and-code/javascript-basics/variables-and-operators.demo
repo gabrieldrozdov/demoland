@@ -1,0 +1,87 @@
+=== TITLE ===
+Variables and operators
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<body>	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE script.js ===
+let var1 = 1+1; // number (integer or floating-point)
+let var2 = "Hello!"; // string (text)
+let var3 = var1 * 10;
+let var4 = "Hello! " + 'Goodbye!'; // "" or ''
+let var5 = 1 < 2; // boolean (true or false)
+let var6 = !var5;
+
+let var7 = 123;
+var7 = "ABC";
+
+// const is like let, but it can’t be changed later
+const var8 = 456;
+// var8 = "DEF"; // This would cause an error!
+
+// ———————————————————————————————————————
+
+// Arithmetic (mathematical) operators
+let arith1 = 1 + 1;
+let arith2 = 10 / 3;
+let arith3 = 5 * 7;
+let arith4 = 100 - 50;
+let arith5 = 10 % 2;
+let arith6 = 2 ** 8;
+
+// We can add strings together
+// This is called concatenation
+// Adding a number to a string results in a string
+// A number in quotes is actually a string!
+let str1 = "You" + "Me";
+let str2 = "One" + 1;
+let str3 = "1" + "2";
+
+// Comparison operators
+let comp1 = 1 < 2;
+let comp2 = 1 > 2;
+let comp3 = 1 <= 1;
+let comp4 = 2 >= 2;
+let comp5 = (5 - 2 == 1 + 2);
+let comp6 = (5 - 2 != 1 + 2);
+
+// Logical operators
+let and1 = true && false;
+let and2 = true && true;
+let and3 = false && false;
+
+let or1 = true || false;
+let or2 = true || true;
+let or3 = false || false;
+
+let not1 = !true;
+let not2 = !false;
+
+// ———————————————————————————————————————
+
+// Printing to the console
+// Use this to check what a variable is equal to
+console.log("wassup y’all");
+console.log(var1);
+console.log(var2, var5);

@@ -1,0 +1,105 @@
+=== TITLE ===
+Time and dates
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">What time is it?</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 60px;
+	margin: 40px;
+}
+=== FILE script.js ===
+let elmnt = document.querySelector("#myElement");
+
+// new Date() gives us the current date and time
+let now = new Date();
+console.log(now);
+
+// We can ask a date for each part separately
+let hours = now.getHours(); // 0 to 23
+let minutes = now.getMinutes(); // 0 to 59
+let day = now.getDay(); // 0 (Sunday) to 6 (Saturday)
+
+console.log(hours, minutes, day);
+
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Showing the time, nicely formatted
+
+// elmnt.textContent = now.toLocaleTimeString();
+
+// ——————————————————————
+
+// A live clock: get the time again every second
+
+// setInterval(function() {
+// 	let now = new Date();
+// 	elmnt.textContent = now.toLocaleTimeString();
+// }, 1000);
+
+// ——————————————————————
+
+// Doing different things depending on the time of day
+
+// if (hours < 12) {
+// 	elmnt.textContent = "Good morning!";
+// } else if (hours < 18) {
+// 	elmnt.textContent = "Good afternoon!";
+// } else {
+// 	elmnt.textContent = "Good evening!";
+// }
+
+// ——————————————————————
+
+// Using the day of the week to pick from an array
+
+// let dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+// elmnt.textContent = `Happy ${dayNames[day]}!`;
+=== INFO ===
+For more information about dates, read [this article](https://www.w3schools.com/js/js_dates.asp)

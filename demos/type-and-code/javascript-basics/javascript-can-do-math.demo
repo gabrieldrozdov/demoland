@@ -1,0 +1,85 @@
+=== TITLE ===
+JavaScript can do math
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": false
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<!-- Visible HTML content -->
+	<div id="output" class="txt">
+		1
+	</div>
+	
+	<button id="multiplyButton" class="btn">
+		Multiply by 2
+	</button>
+	
+	<button id="divideButton" class="btn">
+		Divide by 5
+	</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+.txt {
+	font-size: 40px;
+	font-family: sans-serif;
+	margin: 40px;
+}
+.btn {
+	margin: 40px;
+	padding: 20px;
+	font-size: 24px;
+	font-family: sans-serif;
+}
+=== FILE script.js ===
+let num = 1;
+
+function multiplyNumber() {
+	num = num * 2;
+	let output = document.querySelector("#output");
+	output.textContent = num;
+}
+
+function divideNumber() {
+	num = num / 5;
+	let output = document.querySelector("#output");
+	output.textContent = num;
+}
+
+let multiplyButton = document.querySelector("#multiplyButton");
+multiplyButton.addEventListener('click', multiplyNumber);
+							   
+let divideButton = document.querySelector("#divideButton");
+divideButton.addEventListener('click', divideNumber);

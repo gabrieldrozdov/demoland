@@ -1,0 +1,131 @@
+=== TITLE ===
+Leaving marks
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<p class="hint">Click anywhere!</p>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: serif;
+	height: 100dvh;
+	overflow: hidden;
+	cursor: crosshair;
+	user-select: none;
+}
+.hint {
+	font-family: sans-serif;
+	font-size: 14px;
+	opacity: 0.5;
+	margin: 20px;
+}
+.mark {
+	position: absolute;
+	/* Centers each mark on the mouse */
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+.big {
+	font-size: 80px;
+}
+
+@keyframes fade-out {
+	0% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+.fading {
+	animation: fade-out 2s forwards;
+}
+=== FILE script.js ===
+let body = document.querySelector("body");
+
+// event.clientX and event.clientY are where the mouse is, in pixels from the top left corner
+document.addEventListener('click', function(event) {
+	console.log(event.clientX, event.clientY);
+});
+
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Stamping a letter where you click
+// insertAdjacentHTML adds to the end of the page without rebuilding the marks that are already there
+
+// document.addEventListener('click', function(event) {
+// 	body.insertAdjacentHTML('beforeend', `<div class="mark big" style="left: ${event.clientX}px; top: ${event.clientY}px;">A</div>`);
+// });
+
+// ——————————————————————
+
+// Stamping a random letter
+
+// let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+// document.addEventListener('click', function(event) {
+// 	let letter = alphabet[Math.floor(Math.random() * alphabet.length)];
+// 	body.insertAdjacentHTML('beforeend', `<div class="mark big" style="left: ${event.clientX}px; top: ${event.clientY}px;">${letter}</div>`);
+// });
+
+// ——————————————————————
+
+// Leaving a trail as the mouse moves, with marks that fade away
+
+// document.addEventListener('mousemove', function(event) {
+// 	body.insertAdjacentHTML('beforeend', `<div class="mark fading" style="left: ${event.clientX}px; top: ${event.clientY}px;">•</div>`);
+// });
+
+// ——————————————————————
+
+// Cleaning up: removing each mark once it has faded away
+// event.target is the element whose animation just ended
+
+// body.addEventListener('animationend', function(event) {
+// 	event.target.remove();
+// });
+=== INFO ===
+For more information about mouse events, read [this article](https://www.w3schools.com/jsref/obj_mouseevent.asp)

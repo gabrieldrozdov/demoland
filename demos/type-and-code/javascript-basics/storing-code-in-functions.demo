@@ -1,0 +1,68 @@
+=== TITLE ===
+Storing code in functions
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Change me!</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 24px;
+	margin: 40px;
+}
+.some-class {
+	font-family: sans-serif;
+	background-color: red;
+}
+=== FILE script.js ===
+function doSomething() {
+	let elmnt = document.querySelector("#myElement");
+	elmnt.textContent = "Hello world!";
+	elmnt.style.fontSize = "100px";
+	elmnt.classList.add('some-class');
+}
+
+function doSomethingElse() {
+	elmnt.textContent = "GOODBYYYYYYYE!";
+	elmnt.style.fontSize = "10px";
+}
+
+// doSomething();
+// doSomethingElse();
+=== INFO ===
+For more information about scoping, read [this article](https://www.w3schools.com/js/js_scope.asp)

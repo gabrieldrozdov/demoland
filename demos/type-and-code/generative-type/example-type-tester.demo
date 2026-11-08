@@ -1,0 +1,98 @@
+=== TITLE ===
+Example: type tester
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import a variable font from Google Fonts -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div class="controls">
+		<input type="text" id="textInput" value="Type tester">
+		<label>Size <input type="range" id="sizeSlider" min="12" max="200" value="80"></label>
+		<label>Weight <input type="range" id="weightSlider" min="100" max="900" value="400"></label>
+		<label>Spacing <input type="range" id="spacingSlider" min="-0.1" max="0.5" step="0.01" value="0"></label>
+	</div>
+
+	<p id="values"></p>
+	<div id="preview">Type tester</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: "Inter", sans-serif;
+	padding: 40px;
+}
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 20px;
+}
+input, label {
+	font-size: 16px;
+}
+#values {
+	font-size: 14px;
+	opacity: 0.5;
+	margin: 30px 0px;
+}
+#preview {
+	line-height: 1.1;
+}
+=== FILE script.js ===
+let textInput = document.querySelector("#textInput");
+let sizeSlider = document.querySelector("#sizeSlider");
+let weightSlider = document.querySelector("#weightSlider");
+let spacingSlider = document.querySelector("#spacingSlider");
+let values = document.querySelector("#values");
+let preview = document.querySelector("#preview");
+
+function update() {
+	preview.textContent = textInput.value;
+	preview.style.fontSize = `${sizeSlider.value}px`;
+	preview.style.fontWeight = weightSlider.value;
+	preview.style.letterSpacing = `${spacingSlider.value}em`;
+	values.textContent = `${sizeSlider.value}px / ${weightSlider.value} weight / ${spacingSlider.value}em spacing`;
+}
+
+// Every input runs the same function, so we can loop through them
+let inputs = [textInput, sizeSlider, weightSlider, spacingSlider];
+inputs.forEach(function(input) {
+	input.addEventListener('input', update);
+});
+
+update();

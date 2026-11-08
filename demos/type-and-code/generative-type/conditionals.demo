@@ -1,0 +1,133 @@
+=== TITLE ===
+Conditionals
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">0</div>
+
+	<button class="clicky">Click me</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 60px;
+	margin: 40px;
+}
+.clicky {
+	margin: 40px;
+	font-size: 40px;
+}
+=== FILE script.js ===
+let clicks = 0;
+
+function handleClick() {
+	clicks = clicks + 1;
+	let elmnt = document.querySelector("#myElement");
+	elmnt.textContent = clicks;
+	
+	// Paste examples here!
+	
+}
+
+let btn = document.querySelector('.clicky');
+btn.addEventListener('click', handleClick);
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Try these inside handleClick, one at a time
+
+// if: run code only when something is true
+
+// if (clicks > 5) {
+// 	elmnt.style.color = "red";
+// }
+
+// ——————————————————————
+
+// if / else: run one thing or the other
+
+// if (clicks % 2 == 0) {
+// 	elmnt.style.fontFamily = "serif";
+// } else {
+// 	elmnt.style.fontFamily = "monospace";
+// }
+
+// ——————————————————————
+
+// else if: check several conditions in order
+// Only the first one that’s true will run
+
+// if (clicks < 5) {
+// 	elmnt.textContent = "Keep going...";
+// } else if (clicks < 10) {
+// 	elmnt.textContent = "Almost there!";
+// } else {
+// 	elmnt.textContent = "You did it!";
+// }
+
+// ——————————————————————
+
+// Combining conditions with && (and) and || (or)
+
+// if (clicks == 3 || clicks == 7) {
+// 	elmnt.style.backgroundColor = "yellow";
+// } else {
+// 	elmnt.style.backgroundColor = "white";
+// }
+
+// ——————————————————————
+
+// Starting over
+
+// if (clicks >= 10) {
+// 	clicks = 0;
+// }
+
+// ——————————————————————
+
+// You’ll often see === instead of ==
+// It’s stricter: "1" == 1 is true, but "1" === 1 is false
+=== INFO ===
+For more information about conditionals, read [this article](https://www.w3schools.com/js/js_if_else.asp)

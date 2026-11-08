@@ -1,0 +1,110 @@
+=== TITLE ===
+Example: title sequence
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="stage"></div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: sans-serif;
+	font-weight: bold;
+}
+#stage {
+	height: 100dvh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 0.3s, color 0.3s;
+}
+.scene {
+	font-size: 80px;
+	animation: appear 0.6s ease-out both;
+}
+
+/* A brand new element plays its animation as soon as it appears */
+@keyframes appear {
+	0% {
+		opacity: 0;
+		transform: scale(0.8);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+=== FILE script.js ===
+let scenes = [
+	{ text: "DEMOLAND presents", bg: "black", color: "white" },
+	{ text: "a film about", bg: "black", color: "gray" },
+	{ text: "TYPE", bg: "yellow", color: "black" },
+	{ text: "IN", bg: "red", color: "white" },
+	{ text: "MOTION", bg: "blue", color: "white" },
+	{ text: "Click to watch again", bg: "black", color: "white" }
+];
+let stage = document.querySelector("#stage");
+let step = 0;
+let timer;
+
+function showScene(scene) {
+	stage.style.backgroundColor = scene.bg;
+	stage.style.color = scene.color;
+	stage.innerHTML = `<div class="scene">${scene.text}</div>`;
+}
+
+function play() {
+	step = 0;
+	showScene(scenes[step]);
+
+	// Start from scratch, in case it was already playing
+	clearInterval(timer);
+	timer = setInterval(function() {
+		step = step + 1;
+		if (step < scenes.length) {
+			showScene(scenes[step]);
+		} else {
+			clearInterval(timer);
+		}
+	}, 1200);
+}
+
+stage.addEventListener('click', play);
+play();

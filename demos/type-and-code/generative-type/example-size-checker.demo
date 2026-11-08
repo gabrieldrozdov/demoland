@@ -1,0 +1,97 @@
+=== TITLE ===
+Example: size checker
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<button class="smaller">Smaller</button>
+	<button class="bigger">Bigger</button>
+
+	<p id="label"></p>
+	<div id="sample">Aa</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: sans-serif;
+	padding: 40px;
+}
+button {
+	font-size: 20px;
+	padding: 10px 20px;
+}
+#label {
+	font-size: 20px;
+	margin: 40px 0px 20px;
+}
+#sample {
+	font-family: serif;
+	line-height: 1;
+}
+=== FILE script.js ===
+let size = 16;
+let sample = document.querySelector("#sample");
+let label = document.querySelector("#label");
+let smallerBtn = document.querySelector(".smaller");
+let biggerBtn = document.querySelector(".bigger");
+
+function update() {
+	sample.style.fontSize = `${size}px`;
+	
+	if (size < 12) {
+		label.textContent = `${size}px: too small to read!`;
+	} else if (size <= 24) {
+		label.textContent = `${size}px: good for body text`;
+	} else if (size <= 72) {
+		label.textContent = `${size}px: good for headlines`;
+	} else {
+		label.textContent = `${size}px: display size!`;
+	}
+}
+
+smallerBtn.addEventListener('click', function() {
+	if (size > 4) {
+		size = size - 4;
+	}
+	update();
+});
+
+biggerBtn.addEventListener('click', function() {
+	size = size + 4;
+	update();
+});
+
+update();

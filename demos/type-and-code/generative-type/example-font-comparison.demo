@@ -1,0 +1,73 @@
+=== TITLE ===
+Example: font comparison
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="comparison"></div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#comparison {
+	margin: 40px;
+}
+.row {
+	display: flex;
+	align-items: baseline;
+	gap: 20px;
+	padding: 10px 0px;
+	border-bottom: 1px solid lightgray;
+}
+.name {
+	font-family: sans-serif;
+	font-size: 14px;
+	width: 120px;
+}
+.sample {
+	font-size: 48px;
+}
+=== FILE script.js ===
+let fonts = ["serif", "sans-serif", "monospace", "cursive", "Georgia", "Impact"];
+let comparison = document.querySelector("#comparison");
+
+fonts.forEach(function(font) {
+	comparison.innerHTML += `
+		<div class="row">
+			<span class="name">${font}</span>
+			<span class="sample" style="font-family: ${font};">Hamburgefonstiv</span>
+		</div>
+	`;
+});

@@ -1,0 +1,91 @@
+=== TITLE ===
+Diagnosing bugs
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Change me!</div>
+
+	<button class="clicky">Click me</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 60px;
+	margin: 40px;
+}
+.clicky {
+	margin: 40px;
+	font-size: 40px;
+}
+.highlight {
+	background-color: yellow;
+}
+=== FILE script.js ===
+let elmnt = document.querySelector("myElement");
+let btn = document.querySelector(".clicky");
+
+function changeText(newText) {
+	elmnt.textContent = newtext;
+}
+
+function changeStyle(size, color) {
+	elmnt.style.fontSize = size;
+	elmnt.style.color = color;
+}
+
+function toggleHighlight() {
+	elmnt.classList.toggle("highlight");
+}
+
+changeText("Ready to click!";
+
+btn.addEventListener('click', function() {
+	changeStyle("100px", red);
+	toggleHighlight();
+});
+=== INFO ===
+This demo is broken! There are **4 bugs** hiding in `script.js`. When it works, the text should say “Ready to click!” and turn big, red, and highlighted when you click the button.
+
+How to diagnose a bug:
+
+1. **Open the console.** Bugs show up as red error messages.
+2. **Read the error.** It tells you what went wrong and which line it happened on.
+3. **Fix one bug at a time.** One error can hide others, so new errors may appear as you fix old ones.
+
+Common bugs include typos, missing quotes, missing brackets, and mismatched capitalization.
+
+Stuck? Check the next demo for the answers.

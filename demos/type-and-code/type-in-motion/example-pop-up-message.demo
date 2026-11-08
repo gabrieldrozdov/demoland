@@ -1,0 +1,91 @@
+=== TITLE ===
+Example: pop-up message
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<button class="save">Save</button>
+	<button class="delete">Delete</button>
+
+	<div id="message"></div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: sans-serif;
+	min-height: 100dvh;
+	padding: 40px;
+}
+button {
+	font-size: 24px;
+	padding: 10px 20px;
+}
+#message {
+	position: fixed;
+	bottom: 40px;
+	left: 40px;
+	font-size: 24px;
+	padding: 20px 30px;
+	background-color: black;
+	color: white;
+	/* Hidden below the page until the .showing class is added */
+	transform: translateY(200px);
+	transition: transform 0.4s;
+}
+#message.showing {
+	transform: translateY(0px);
+}
+=== FILE script.js ===
+let message = document.querySelector("#message");
+let saveBtn = document.querySelector(".save");
+let deleteBtn = document.querySelector(".delete");
+
+function showMessage(text) {
+	message.textContent = text;
+	message.classList.add("showing");
+
+	// Hide it again after 2 seconds
+	setTimeout(function() {
+		message.classList.remove("showing");
+	}, 2000);
+}
+
+saveBtn.addEventListener('click', function() {
+	showMessage("Saved!");
+});
+deleteBtn.addEventListener('click', function() {
+	showMessage("Deleted!");
+});

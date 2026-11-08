@@ -1,0 +1,185 @@
+=== TITLE ===
+Exercise: random typesetter (solution)
+=== CONFIG ===
+{
+	"allowAdd": true,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div class="controls">
+		<input type="text" id="phraseInput" value="Type and code">
+		<button class="randomize">Randomize</button>
+	</div>
+
+	<div id="output"></div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+:root {
+	--accent: red;
+}
+
+body {
+	font-family: sans-serif;
+	padding: 40px;
+}
+.controls {
+	display: flex;
+	gap: 10px;
+	margin-bottom: 40px;
+}
+input, button {
+	font-size: 20px;
+	padding: 5px 10px;
+}
+#output {
+	line-height: 1.2;
+}
+
+/* inline-block lets each letter rotate, and pre keeps the spaces from disappearing */
+.letter {
+	display: inline-block;
+	white-space: pre;
+}
+
+/* Letters with this class use the accent color */
+.special {
+	color: var(--accent);
+}
+=== FILE script.js ===
+// ——————————————————————
+// TARGETING ELEMENTS
+// ——————————————————————
+
+// These are targeted outside of any function,
+// so every function below can use them
+let root = document.querySelector(":root");
+let output = document.querySelector("#output");
+let phraseInput = document.querySelector("#phraseInput");
+let randomizeBtn = document.querySelector(".randomize");
+
+
+
+// ——————————————————————
+// VARIABLES
+// ——————————————————————
+
+let fonts = ["serif", "monospace", "sans-serif", "cursive", "Georgia", "Impact"];
+
+// The settings for our randomization, all in one object
+let settings = {
+	minSize: 40,
+	maxSize: 120,
+	maxRotation: 20
+};
+
+
+
+// ——————————————————————
+// FUNCTIONS
+// ——————————————————————
+
+// Return a random whole number between min and max
+function randomBetween(min, max) {
+	return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// Return a random item from an array
+function randomItem(array) {
+	return array[randomBetween(0, array.length - 1)];
+}
+
+// Split the phrase into letters, each wrapped in its own span
+function splitLetters() {
+	let characters = phraseInput.value.split("");
+	output.innerHTML = "";
+	characters.forEach(function(character) {
+		output.innerHTML += `<span class="letter">${character}</span>`;
+	});
+}
+
+// Give every letter a random font, size, and rotation
+function randomizeLetters() {
+	let letters = document.querySelectorAll(".letter");
+	letters.forEach(function(letter) {
+		letter.style.fontFamily = randomItem(fonts);
+		letter.style.fontSize = `${randomBetween(settings.minSize, settings.maxSize)}px`;
+		letter.style.transform = `rotate(${randomBetween(-settings.maxRotation, settings.maxRotation)}deg)`;
+		
+		// Rule: vowels are special
+		let character = letter.textContent;
+		if (character == "a" || character == "e" || character == "i" || character == "o" || character == "u") {
+			letter.classList.add("special");
+		} else {
+			letter.classList.remove("special");
+		}
+	});
+}
+
+// Pick a random accent color
+function randomizeAccent() {
+	root.style.setProperty("--accent", `hsl(${randomBetween(0, 360)}, 100%, 45%)`);
+}
+
+
+
+// ——————————————————————
+// EVENTS
+// ——————————————————————
+
+phraseInput.addEventListener('input', function() {
+	splitLetters();
+	randomizeLetters();
+});
+
+randomizeBtn.addEventListener('click', function() {
+	randomizeLetters();
+	randomizeAccent();
+});
+
+
+
+// ——————————————————————
+// START
+// ——————————————————————
+
+splitLetters();
+randomizeLetters();
+=== INFO ===
+Here’s one way to solve the random typesetter exercise! A few things to notice:
+
+- `randomItem()` uses `randomBetween()` inside it. Functions can use other functions!
+- The highest index in an array is `array.length - 1`, since indexes start at 0.
+- The `special` class has to be removed from letters that don’t match the rule. Otherwise, a letter could stay special after re-randomizing a new phrase.
+- The CSS does the styling for special letters. JavaScript only adds or removes the class.

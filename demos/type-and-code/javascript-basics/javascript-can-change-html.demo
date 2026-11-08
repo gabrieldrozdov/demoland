@@ -1,0 +1,54 @@
+=== TITLE ===
+JavaScript can change HTML
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": false
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<!-- Visible HTML content -->
+	<div id="myElement" class="txt">
+		Hello world!
+	</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+.txt {
+	font-size: 40px;
+	font-family: sans-serif;
+	margin: 40px;
+}
+=== FILE script.js ===
+let element = document.querySelector("#myElement");
+element.innerText = "Today, we’re going to learn JavaScript. WOOOOOO."

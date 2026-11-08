@@ -1,0 +1,114 @@
+=== TITLE ===
+Arrays
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Click for a random word</div>
+
+	<button class="clicky">Randomize</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 60px;
+	margin: 40px;
+}
+.clicky {
+	margin: 40px;
+	font-size: 40px;
+}
+=== FILE script.js ===
+// An array is a list of values inside square brackets, separated by commas
+let words = ["type", "code", "glyph", "kern", "serif"];
+
+// Each item has a position called an index, which starts at 0!
+let first = words[0];
+let second = words[1];
+
+// .length tells you how many items are in an array
+let count = words.length;
+
+// So the last item is always at length - 1
+let last = words[words.length - 1];
+
+// Changing an item
+words[0] = "TYPE";
+
+// Adding an item to the end
+words.push("ligature");
+
+// Arrays can hold any kind of value
+let mixed = [1, "two", true];
+
+console.log(words);
+console.log(first, second, last, count);
+
+// ———————————————————————————————————————
+
+// Getting a random item from an array
+let randomIndex = Math.floor(Math.random() * words.length);
+let randomWord = words[randomIndex];
+
+console.log(randomWord);
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// A random word on click
+
+// let elmnt = document.querySelector("#myElement");
+// let btn = document.querySelector('.clicky');
+// btn.addEventListener('click', function() {
+// 	let i = Math.floor(Math.random() * words.length);
+// 	elmnt.textContent = words[i];
+// });
+
+// ——————————————————————
+
+// Arrays are great for picking from a set of options
+
+// let fonts = ["serif", "sans-serif", "monospace", "cursive"];
+// elmnt.style.fontFamily = fonts[Math.floor(Math.random() * fonts.length)];
+=== INFO ===
+For more information about arrays, read [this article](https://www.w3schools.com/js/js_arrays.asp)

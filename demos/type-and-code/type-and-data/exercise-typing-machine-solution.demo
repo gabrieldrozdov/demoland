@@ -1,0 +1,251 @@
+=== TITLE ===
+Exercise: typing machine (solution)
+=== CONFIG ===
+{
+	"allowAdd": true,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import a variable font from Google Fonts -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="output"></div>
+
+	<p class="hint">Type anything! Backspace deletes, and Enter clears.</p>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+:root {
+	--accent: black;
+}
+
+body {
+	font-family: "Inter", sans-serif;
+	font-weight: 800;
+	color: var(--accent);
+	min-height: 100dvh;
+	padding: 40px;
+}
+#output {
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 100px;
+	line-height: 1.1;
+}
+.letter {
+	display: inline-block;
+	white-space: pre;
+}
+.hint {
+	position: fixed;
+	bottom: 20px;
+	font-size: 14px;
+	font-weight: 400;
+	opacity: 0.5;
+}
+
+@keyframes drop {
+	0% {
+		opacity: 0;
+		transform: translateY(-80px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0px);
+	}
+}
+
+@keyframes spin {
+	0% {
+		opacity: 0;
+		transform: rotate(-180deg) scale(0);
+	}
+	100% {
+		opacity: 1;
+		transform: rotate(0deg) scale(1);
+	}
+}
+
+@keyframes grow {
+	0% {
+		opacity: 0;
+		transform: scale(3);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes leave {
+	0% {
+		opacity: 1;
+		transform: translateY(0px);
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(80px);
+	}
+}
+
+@keyframes wobble {
+	0% {
+		opacity: 0;
+		transform: rotate(0deg);
+	}
+	25% {
+		opacity: 1;
+		transform: rotate(-20deg);
+	}
+	75% {
+		transform: rotate(20deg);
+	}
+	100% {
+		transform: rotate(0deg);
+	}
+}
+
+/* Each class plays one animation ~ "both" keeps a letter hidden until its animation starts */
+.drop {
+	animation: drop 0.4s ease-out both;
+}
+.spin {
+	animation: spin 0.5s ease-out both;
+}
+.grow {
+	animation: grow 0.4s ease-out both;
+}
+
+.wobble {
+	animation: wobble 0.5s ease-out both;
+}
+
+/* This one comes last, so it wins over the others */
+.leaving {
+	animation: leave 0.4s ease-in both;
+}
+=== FILE script.js ===
+// ——————————————————————
+// TARGETING ELEMENTS
+// ——————————————————————
+
+let root = document.querySelector(":root");
+let output = document.querySelector("#output");
+
+
+
+// ——————————————————————
+// VARIABLES
+// ——————————————————————
+
+// These match the animation classes in style.css
+let animations = ["drop", "spin", "grow", "wobble"];
+
+
+
+// ——————————————————————
+// FUNCTIONS
+// ——————————————————————
+
+// Add a letter to the end, with a random animation
+function addLetter(character) {
+	let animation = animations[Math.floor(Math.random() * animations.length)];
+	output.insertAdjacentHTML('beforeend', `<span class="letter ${animation}">${character}</span>`);
+}
+
+// Remove the last letter
+function removeLetter() {
+	let letters = document.querySelectorAll(".letter");
+	if (letters.length > 0) {
+		letters[letters.length - 1].remove();
+	}
+}
+
+// Make every letter leave one after another, then clear the output
+function clearLetters() {
+	let letters = document.querySelectorAll(".letter");
+	letters.forEach(function(letter, i) {
+		letter.style.animationDelay = `${i * 0.05}s`;
+		letter.classList.add("leaving");
+	});
+
+	// Each letter waits 50 milliseconds longer than the last, plus 400 for its own animation
+	setTimeout(function() {
+		output.innerHTML = "";
+	}, letters.length * 50 + 400);
+}
+
+// Pick an accent color depending on the time of day
+function setAccentByTime() {
+	let hours = new Date().getHours();
+	if (hours < 12) {
+		root.style.setProperty("--accent", "darkorange");
+	} else if (hours < 18) {
+		root.style.setProperty("--accent", "dodgerblue");
+	} else {
+		root.style.setProperty("--accent", "purple");
+	}
+}
+
+
+
+// ——————————————————————
+// EVENTS
+// ——————————————————————
+
+document.addEventListener('keydown', function(event) {
+	if (event.key.length == 1) {
+		addLetter(event.key);
+	} else if (event.key == "Backspace") {
+		removeLetter();
+	} else if (event.key == "Enter") {
+		clearLetters();
+	}
+});
+
+
+
+// ——————————————————————
+// START
+// ——————————————————————
+
+setAccentByTime();
+=== INFO ===
+Here’s one way to solve the typing machine exercise! A few things to notice:
+
+- JavaScript never animates anything itself. It only adds classes, and the animations in the CSS do the rest.
+- `insertAdjacentHTML` adds the new letter without rebuilding the others. With `+=`, every letter would replay its animation each time you type.
+- The `leaving` class is last in the CSS, so it wins over the entrance animation a letter already has.
+- The `setTimeout` in `clearLetters()` waits longer when there are more letters, so the last one has time to leave.
+- A new animation only needs two things: a `@keyframes` and class in the CSS, and its name in the `animations` array.

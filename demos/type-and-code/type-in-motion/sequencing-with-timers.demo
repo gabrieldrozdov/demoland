@@ -1,0 +1,128 @@
+=== TITLE ===
+Sequencing with timers
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement"></div>
+
+	<button class="clicky">Play</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 60px;
+	margin: 40px;
+	min-height: 1.2em;
+}
+.clicky {
+	display: block;
+	margin: 40px;
+	font-size: 40px;
+}
+=== FILE script.js ===
+let elmnt = document.querySelector("#myElement");
+let message = "Hello! This sentence appears one letter at a time.";
+
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// A sequence: setTimeouts with different delays happen one after another
+
+// elmnt.textContent = "Ready...";
+// setTimeout(function() {
+// 	elmnt.textContent = "Set...";
+// }, 1000);
+// setTimeout(function() {
+// 	elmnt.textContent = "Go!";
+// }, 2000);
+
+// ——————————————————————
+
+// Revealing a message one letter at a time
+// slice(0, count) gives us the first few letters of the message
+// clearInterval stops a setInterval, using the variable we stored it in
+
+// let count = 0;
+// let timer = setInterval(function() {
+// 	count = count + 1;
+// 	elmnt.textContent = message.slice(0, count);
+// 	if (count >= message.length) {
+// 		clearInterval(timer);
+// 	}
+// }, 80);
+
+// ——————————————————————
+
+// Stepping through a list of words, one every second
+
+// let words = ["Type", "in", "motion"];
+// let step = 0;
+// setInterval(function() {
+// 	elmnt.textContent = words[step];
+// 	step = step + 1;
+// 	if (step >= words.length) {
+// 		step = 0;
+// 	}
+// }, 1000);
+
+// ——————————————————————
+
+// Playing a sequence on click
+
+// let btn = document.querySelector('.clicky');
+// btn.addEventListener('click', function() {
+// 	elmnt.textContent = "3";
+// 	setTimeout(function() {
+// 		elmnt.textContent = "2";
+// 	}, 1000);
+// 	setTimeout(function() {
+// 		elmnt.textContent = "1";
+// 	}, 2000);
+// 	setTimeout(function() {
+// 		elmnt.textContent = "Liftoff!";
+// 	}, 3000);
+// });
+=== INFO ===
+For more information about timers, read [this article](https://www.w3schools.com/js/js_timing.asp)

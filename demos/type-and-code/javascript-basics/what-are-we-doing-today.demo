@@ -1,0 +1,52 @@
+=== TITLE ===
+What are we doing today?
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": false
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<link rel="stylesheet" href="style.css">
+
+<p>
+	We are going to learn JavaScript by starting from the absolute basics.
+</p>
+
+<p>
+	Our goal with JavaScript is to learn how to read it and learn more.
+</p>
+
+<p>
+	That way, when you inevitably end up prompting to generate code, you can be more informed about what’s actually going on.
+</p>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+p {
+	font-size: 40px;
+	font-family: sans-serif;
+	margin: 40px;
+}
+=== FILE script.js ===
+

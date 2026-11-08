@@ -1,0 +1,238 @@
+=== TITLE ===
+JavaScript can make type move
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import a variable font from Google Fonts -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="output"></div>
+
+	<p class="hint">Type something! Press Enter to clear. Click anywhere to stamp.</p>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+:root {
+	--hue: 280;
+}
+
+body {
+	font-family: "Inter", sans-serif;
+	font-weight: 800;
+	background-color: hsl(var(--hue), 100%, 8%);
+	color: hsl(var(--hue), 100%, 70%);
+	min-height: 100dvh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	overflow: hidden;
+	cursor: crosshair;
+	user-select: none;
+}
+#output {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	font-size: 10vw;
+	line-height: 1.1;
+	padding: 40px;
+}
+.letter {
+	display: inline-block;
+	white-space: pre;
+}
+.hint {
+	position: fixed;
+	bottom: 20px;
+	font-size: 14px;
+	font-weight: 400;
+	opacity: 0;
+	transition: opacity 1s;
+}
+.hint.visible {
+	opacity: 0.5;
+}
+.stamp {
+	position: fixed;
+	transform: translate(-50%, -50%);
+	font-size: 120px;
+	font-weight: 100;
+	pointer-events: none;
+	animation: fade 2s ease-out forwards;
+}
+
+@keyframes drop {
+	0% {
+		opacity: 0;
+		transform: translateY(-80px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0px);
+	}
+}
+
+@keyframes spin {
+	0% {
+		opacity: 0;
+		transform: rotate(-180deg) scale(0);
+	}
+	100% {
+		opacity: 1;
+		transform: rotate(0deg) scale(1);
+	}
+}
+
+@keyframes grow {
+	0% {
+		opacity: 0;
+		transform: scale(3);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes leave {
+	0% {
+		opacity: 1;
+		transform: translateY(0px);
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(80px);
+	}
+}
+
+@keyframes fade {
+	0% {
+		opacity: 0.8;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+/* Each class plays one animation ~ "both" keeps a letter hidden until its animation starts */
+.drop {
+	animation: drop 0.4s ease-out both;
+}
+.spin {
+	animation: spin 0.5s ease-out both;
+}
+.grow {
+	animation: grow 0.4s ease-out both;
+}
+
+/* This one comes last, so it wins over the others */
+.leaving {
+	animation: leave 0.4s ease-in both;
+}
+=== FILE script.js ===
+let animations = ["drop", "spin", "grow"];
+let stampLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ&?!".split("");
+let body = document.querySelector("body");
+let root = document.querySelector(":root");
+let output = document.querySelector("#output");
+let hint = document.querySelector(".hint");
+
+function randomItem(array) {
+	return array[Math.floor(Math.random() * array.length)];
+}
+
+function addLetter(character, delay) {
+	output.insertAdjacentHTML("beforeend", `<span class="letter ${randomItem(animations)}" style="animation-delay: ${delay}s;">${character}</span>`);
+}
+
+// The colors depend on the time of day
+let hours = new Date().getHours();
+if (hours < 12) {
+	root.style.setProperty("--hue", 40);
+} else if (hours < 18) {
+	root.style.setProperty("--hue", 190);
+} else {
+	root.style.setProperty("--hue", 280);
+}
+
+// The title arrives one letter at a time...
+"Type in motion".split("").forEach(function(character, i) {
+	addLetter(character, i * 0.08);
+});
+
+// ...and then the hint fades in
+setTimeout(function() {
+	hint.classList.add("visible");
+}, 1600);
+
+document.addEventListener("keydown", function(event) {
+	let letters = document.querySelectorAll(".letter");
+	if (event.key.length == 1) {
+		addLetter(event.key, 0);
+	} else if (event.key == "Backspace" && letters.length > 0) {
+		letters[letters.length - 1].remove();
+	} else if (event.key == "Enter") {
+		letters.forEach(function(letter, i) {
+			letter.style.animationDelay = `${i * 0.03}s`;
+			letter.classList.add("leaving");
+		});
+		setTimeout(function() {
+			output.innerHTML = "";
+		}, letters.length * 30 + 400);
+	}
+});
+
+document.addEventListener("click", function(event) {
+	body.insertAdjacentHTML("beforeend", `<div class="stamp" style="left: ${event.clientX}px; top: ${event.clientY}px;">${randomItem(stampLetters)}</div>`);
+});
+
+body.addEventListener("animationend", function(event) {
+	if (event.target.classList.contains("stamp")) {
+		event.target.remove();
+	}
+});
+=== INFO ===
+Type something, press Enter, and click around!
+
+By the end of today, you’ll know how every part of this works:
+
+- **Triggering animations** gives each letter an animation written in CSS
+- **Staggering** makes the title arrive one letter at a time
+- **Sequencing with timers** fades in the hint once the title has landed
+- **The keyboard** lets you type, delete, and clear
+- **Leaving marks** stamps letters wherever you click
+- **Time and dates** pick the colors based on the time of day

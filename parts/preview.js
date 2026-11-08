@@ -40,7 +40,9 @@ const BRIDGE = `(function(){
 	    var o=console[m];
 	    console[m]=function(){evalLogged=true;send(m==='info'||m==='debug'?'log':m,join(arguments));if(o)o.apply(console,arguments);};
 	  });
-	  window.addEventListener('error',function(e){send('error',e.message+(e.lineno?'  (line '+e.lineno+')':''));});
+	  var MAP=__CM6MAP__;
+	  function where(l){if(!l)return '';for(var i=0;i<MAP.length;i++){var m=MAP[i];if(l>=m[0]&&l<=m[1])return '  ('+m[2]+', line '+(m[3]+l-m[0])+')';}return '';}
+	  window.addEventListener('error',function(e){send('error',e.message+where(e.lineno));});
 	  window.addEventListener('unhandledrejection',function(e){var r=e.reason;send('error','Uncaught (in promise) '+(r&&r.message?r.message:ser(r)));});
 	  window.addEventListener('message',function(e){var d=e.data;if(!d||!d.__cm6eval)return;
 	    evalLogged=false;
@@ -212,14 +214,38 @@ function buildDoc(doc, files, previewEntry) {
 	const guarded = guardScripts(doc);
 	const inject = OPEN + GUARD + BRIDGE + ANCHORS + fetchShim(files, previewEntry) + CLOSE;
 	if (/<head[^>]*>/i.test(guarded))
-		return guarded.replace(/<head[^>]*>/i, function (mm) {
-			return mm + inject;
-		});
+		return mapScriptLines(
+			guarded.replace(/<head[^>]*>/i, function (mm) {
+				return mm + inject;
+			})
+		);
 	if (/<html[^>]*>/i.test(guarded))
-		return guarded.replace(/<html[^>]*>/i, function (mm) {
-			return mm + inject;
-		});
-	return inject + guarded;
+		return mapScriptLines(
+			guarded.replace(/<html[^>]*>/i, function (mm) {
+				return mm + inject;
+			})
+		);
+	return mapScriptLines(inject + guarded);
+}
+
+// ———————————————————————————
+// ERROR LINE MAPPING
+// an error's line number counts from the top of the assembled document (inlined css, injected shims and all), not the file the student wrote ~ every script assemblePreview tagged with data-file / data-line becomes [first doc line, last doc line, file, source line of the first], which the bridge uses to report the student's own file and line; the tags are then stripped, which doesn't change any line counts
+// ———————————————————————————
+const RE_TAGGED = new RegExp('(<scr' + 'ipt\\b[^>]*?)\\s+data-file="([^"]*)"\\s+data-line="(\\d+)"([^>]*>)([\\s\\S]*?)(</scr' + 'ipt>)', "gi");
+function mapScriptLines(doc) {
+	const map = [];
+	function lineAt(i) {
+		return doc.slice(0, i).split("\n").length;
+	}
+	const out = doc.replace(RE_TAGGED, function (whole, open, file, line, rest, body, close, offset) {
+		const bodyAt = offset + whole.length - close.length - body.length;
+		map.push([lineAt(bodyAt), lineAt(bodyAt + body.length), file, Number(line)]);
+		return open + rest + body + close;
+	});
+	return out.replace("__CM6MAP__", function () {
+		return JSON.stringify(map).replace(/</g, "\\u003c");
+	});
 }
 
 // ———————————————————————————
@@ -336,6 +362,13 @@ function assemblePreview(fileList, entryName, fontDataUrl) {
 			return f ? `url(${dataUrl(f)})` : whole;
 		});
 	}
+	// tag each script written right in the html with its file and the line its code starts on (see mapScriptLines), before anything is inlined above it
+	const src = out;
+	out = out.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, function (whole, attrs, body, offset) {
+		if (/\bsrc\s*=/i.test(attrs) || !body.trim()) return whole;
+		const line = src.slice(0, offset + whole.length - body.length - 9).split("\n").length;
+		return `<script${attrs} data-file="${base}" data-line="${line}">${body}</script>`;
+	});
 	out = out.replace(/<link\b[^>]*>/gi, function (tag) {
 		if (!/rel\s*=\s*["']?\s*stylesheet/i.test(tag)) return tag;
 		const m = tag.match(/href\s*=\s*["']([^"']+)["']/i),
@@ -346,7 +379,7 @@ function assemblePreview(fileList, entryName, fontDataUrl) {
 		const m = attrs.match(/\bsrc\s*=\s*["']([^"']+)["']/i),
 			f = m && resolveFile(base, m[1], fileList);
 		if (!f) return whole;
-		return `<script${/type\s*=\s*["']?\s*module/i.test(attrs) ? ' type="module"' : ""}>\n${f.content}\n</script>`;
+		return `<script${/type\s*=\s*["']?\s*module/i.test(attrs) ? ' type="module"' : ""} data-file="${f.name}" data-line="0">\n${f.content}\n</script>`;
 	});
 	out = out.replace(
 		/(<(?:img|source|audio|video|track|image)\b[^>]*?\b(?:src|href|xlink:href)\s*=\s*["'])([^"']+)(["'])/gi,

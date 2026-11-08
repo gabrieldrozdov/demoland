@@ -1,0 +1,81 @@
+=== TITLE ===
+Example: staggered entrance
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<h1 id="title">Every word arrives a little after the one before it</h1>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: serif;
+	min-height: 100dvh;
+	padding: 40px;
+}
+#title {
+	font-size: 80px;
+	font-weight: normal;
+	line-height: 1.1;
+	max-width: 900px;
+}
+.word {
+	display: inline-block;
+}
+
+@keyframes rise {
+	0% {
+		opacity: 0;
+		transform: translateY(40px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0px);
+	}
+}
+.rise {
+	animation: rise 0.6s ease-out both;
+}
+=== FILE script.js ===
+let title = document.querySelector("#title");
+
+// Split by spaces to get words instead of letters
+let words = title.textContent.split(" ");
+title.innerHTML = "";
+
+words.forEach(function(word, i) {
+	title.innerHTML += `<span class="word rise" style="animation-delay: ${i * 0.15}s;">${word}</span> `;
+});

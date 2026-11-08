@@ -1,0 +1,110 @@
+=== TITLE ===
+Example: letter stamps
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<p class="hint">Type a letter to pick your stamp, then click to stamp it. Press Escape to start over.</p>
+	<p id="current">Stamp: A</p>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: serif;
+	height: 100dvh;
+	overflow: hidden;
+	cursor: crosshair;
+	user-select: none;
+}
+.hint, #current {
+	font-family: sans-serif;
+	font-size: 14px;
+	margin: 20px 20px 0px;
+}
+.hint {
+	opacity: 0.5;
+}
+.mark {
+	position: absolute;
+	/* Centers each mark on the mouse */
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+@keyframes stamp {
+	0% {
+		transform: translate(-50%, -50%) scale(1.5);
+		opacity: 0;
+	}
+	100% {
+		transform: translate(-50%, -50%) scale(1);
+		opacity: 1;
+	}
+}
+.mark {
+	animation: stamp 0.2s ease-out;
+}
+=== FILE script.js ===
+function randomBetween(min, max) {
+	return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+let body = document.querySelector("body");
+let current = document.querySelector("#current");
+let stamp = "A";
+let fonts = ["serif", "sans-serif", "monospace", "cursive", "Georgia", "Impact"];
+
+// Typing a letter picks the stamp, and Escape clears the page
+document.addEventListener('keydown', function(event) {
+	if (event.key.length == 1) {
+		stamp = event.key;
+		current.textContent = `Stamp: ${stamp}`;
+	} else if (event.key == "Escape") {
+		document.querySelectorAll(".mark").forEach(function(mark) {
+			mark.remove();
+		});
+	}
+});
+
+// Clicking stamps it in a random font, size, and color
+document.addEventListener('click', function(event) {
+	let font = fonts[randomBetween(0, fonts.length - 1)];
+	let size = randomBetween(40, 240);
+	let color = `hsl(${randomBetween(0, 360)}, 100%, 45%)`;
+	body.insertAdjacentHTML('beforeend', `
+		<div class="mark" style="left: ${event.clientX}px; top: ${event.clientY}px; font-family: ${font}; font-size: ${size}px; color: ${color};">${stamp}</div>
+	`);
+});

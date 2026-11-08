@@ -1,0 +1,119 @@
+=== TITLE ===
+Loops
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="container">
+		<span class="word">Type</span>
+		<span class="word">and</span>
+		<span class="word">code</span>
+	</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#container {
+	font-size: 60px;
+	margin: 40px;
+}
+.word {
+	display: inline-block;
+}
+=== FILE script.js ===
+// A for loop repeats code a set number of times
+// for (start; keep going while this is true; do this after each loop)
+// i++ is short for i = i + 1
+for (let i = 0; i < 5; i++) {
+	console.log(`Loop number ${i}`);
+}
+
+// Loops and arrays go together: use i as the index
+let fonts = ["serif", "sans-serif", "monospace", "cursive"];
+
+for (let i = 0; i < fonts.length; i++) {
+	console.log(fonts[i]);
+}
+
+// forEach is a shorter way to loop through every item in an array
+fonts.forEach(function(font) {
+	console.log(`I love ${font}!`);
+});
+
+// Careful! A loop that never ends will freeze the page
+// (DEMOLAND stops any loop that runs for more than 1 second)
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Targeting every element with a class
+// querySelectorAll gives us a list of every match, instead of just the first one
+
+// let words = document.querySelectorAll(".word");
+
+// ——————————————————————
+
+// Changing every element in the list
+
+// words.forEach(function(word) {
+// 	word.style.color = "red";
+// });
+
+// ——————————————————————
+
+// Using the index to make each one different
+
+// words.forEach(function(word, i) {
+// 	word.style.fontSize = `${(i + 1) * 30}px`;
+// });
+
+// ——————————————————————
+
+// Making new elements with a loop
+// += adds on to what’s already there
+
+// let container = document.querySelector("#container");
+// for (let i = 1; i <= 10; i++) {
+// 	container.innerHTML += `<span class="word">${i}</span>`;
+// }
+=== INFO ===
+For more information about loops, read [this article](https://www.w3schools.com/js/js_loop_for.asp)

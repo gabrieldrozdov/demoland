@@ -1,0 +1,86 @@
+=== TITLE ===
+Diagnosing bugs (fixed)
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Change me!</div>
+
+	<button class="clicky">Click me</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 60px;
+	margin: 40px;
+}
+.clicky {
+	margin: 40px;
+	font-size: 40px;
+}
+.highlight {
+	background-color: yellow;
+}
+=== FILE script.js ===
+let elmnt = document.querySelector("#myElement");
+let btn = document.querySelector(".clicky");
+
+function changeText(newText) {
+	elmnt.textContent = newText;
+}
+
+function changeStyle(size, color) {
+	elmnt.style.fontSize = size;
+	elmnt.style.color = color;
+}
+
+function toggleHighlight() {
+	elmnt.classList.toggle("highlight");
+}
+
+changeText("Ready to click!");
+
+btn.addEventListener('click', function() {
+	changeStyle("100px", "red");
+	toggleHighlight();
+});
+=== INFO ===
+Here’s the fixed version of the previous demo! These are the 4 bugs that were fixed.
+
+1. `changeText("Ready to click!";` was missing its closing `)`. Missing brackets are syntax errors, which stop the entire script from running.
+2. `"myElement"` was missing the `#`, so it couldn’t find the element and returned `null`.
+3. `newtext` should be `newText`. JavaScript is case-sensitive, so these are two different variables!
+4. `red` was missing quotes. Without quotes, JavaScript thinks it’s a variable name, not a string.

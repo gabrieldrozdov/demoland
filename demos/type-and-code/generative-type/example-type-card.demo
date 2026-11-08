@@ -1,0 +1,63 @@
+=== TITLE ===
+Example: type card
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="card"></div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#card {
+	margin: 40px;
+}
+p {
+	font-family: sans-serif;
+	font-size: 20px;
+	margin-top: 20px;
+}
+=== FILE script.js ===
+let word = "Glyph";
+let font = "serif";
+let size = 160;
+let color = "crimson";
+
+// Building a chunk of HTML with variables mixed in
+let card = document.querySelector("#card");
+card.innerHTML = `
+	<h1 style="font-family: ${font}; font-size: ${size}px; color: ${color};">${word}</h1>
+	<p>${word} is set in ${font} at ${size}px. Half that size would be ${size / 2}px.</p>
+`;

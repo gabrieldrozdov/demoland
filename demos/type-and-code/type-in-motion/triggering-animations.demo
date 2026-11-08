@@ -1,0 +1,200 @@
+=== TITLE ===
+Triggering animations
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Animate me!</div>
+
+	<div class="controls">
+		<button class="shake-btn">Shake</button>
+		<button class="spin-btn">Spin</button>
+		<button class="grow-btn">Grow</button>
+	</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	display: inline-block;
+	font-size: 80px;
+	margin: 60px 40px;
+	transition: color 0.5s;
+}
+.controls {
+	display: flex;
+	gap: 10px;
+	margin: 0px 40px;
+}
+button {
+	font-size: 24px;
+	padding: 10px 20px;
+}
+
+/* The animations live in CSS ~ JavaScript only decides when they play */
+@keyframes shake {
+	0% {
+		transform: translateX(0px);
+	}
+	25% {
+		transform: translateX(-20px);
+	}
+	50% {
+		transform: translateX(20px);
+	}
+	75% {
+		transform: translateX(-20px);
+	}
+	100% {
+		transform: translateX(0px);
+	}
+}
+
+@keyframes spin {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes grow {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.5);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+.shake {
+	animation: shake 0.4s;
+}
+.spin {
+	animation: spin 0.6s ease-in-out;
+}
+.grow {
+	animation: grow 0.5s ease-in-out;
+}
+
+/* The transition on #myElement smooths out this change */
+.highlight {
+	color: red;
+}
+=== FILE script.js ===
+let elmnt = document.querySelector("#myElement");
+
+// Play an animation by adding its class
+function play(animationName) {
+	elmnt.classList.add(animationName);
+}
+
+// When an animation ends, remove the classes so they can play again next time
+// (remove can take more than one class at once)
+elmnt.addEventListener('animationend', function() {
+	elmnt.classList.remove("shake", "spin", "grow");
+});
+
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Playing an animation right away
+
+// play("spin");
+
+// ——————————————————————
+
+// Playing animations with buttons
+
+// let shakeBtn = document.querySelector('.shake-btn');
+// let spinBtn = document.querySelector('.spin-btn');
+// let growBtn = document.querySelector('.grow-btn');
+// shakeBtn.addEventListener('click', function() {
+// 	play("shake");
+// });
+// spinBtn.addEventListener('click', function() {
+// 	play("spin");
+// });
+// growBtn.addEventListener('click', function() {
+// 	play("grow");
+// });
+
+// ——————————————————————
+
+// Playing an animation when the mouse moves onto the element
+
+// elmnt.addEventListener('mouseenter', function() {
+// 	play("grow");
+// });
+
+// ——————————————————————
+
+// Playing an animation after a delay
+
+// setTimeout(function() {
+// 	play("shake");
+// }, 2000);
+
+// ——————————————————————
+
+// Playing a random animation on click
+
+// let animations = ["shake", "spin", "grow"];
+// elmnt.addEventListener('click', function() {
+// 	let i = Math.floor(Math.random() * animations.length);
+// 	play(animations[i]);
+// });
+
+// ——————————————————————
+
+// Transitions work the same way: JavaScript adds a class, and CSS smooths out the change
+
+// elmnt.addEventListener('mouseleave', function() {
+// 	elmnt.classList.toggle("highlight");
+// });
+=== INFO ===
+For more information about CSS animations, read [this article](https://www.w3schools.com/css/css3_animations.asp)

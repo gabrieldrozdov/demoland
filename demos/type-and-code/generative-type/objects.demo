@@ -1,0 +1,135 @@
+=== TITLE ===
+Objects
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Change me!</div>
+
+	<button class="clicky">Change style</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 60px;
+	margin: 40px;
+}
+.clicky {
+	margin: 40px;
+	font-size: 40px;
+}
+=== FILE script.js ===
+// An object groups related values together
+// Each value has a name, called a key
+let specimen = {
+	text: "Hamburgefonstiv",
+	font: "serif",
+	size: 80,
+	italic: true
+};
+
+// Get a value with a dot and its key
+console.log(specimen.text);
+console.log(specimen.size);
+
+// Change a value
+specimen.size = 120;
+
+// Add a new value
+specimen.color = "red";
+
+console.log(specimen);
+
+// ———————————————————————————————————————
+
+// You’ve already been using objects!
+// document, console, and elmnt.style are all objects
+// That’s why we write things like document.querySelector() and elmnt.style.color
+
+// ———————————————————————————————————————
+
+// An array of objects is a great way to store lots of related data
+let styles = [
+	{ name: "Classic", font: "serif", color: "black" },
+	{ name: "Technical", font: "monospace", color: "blue" },
+	{ name: "Fancy", font: "cursive", color: "purple" }
+];
+
+console.log(styles[1].name);
+
+function applyStyle(style) {
+	let elmnt = document.querySelector("#myElement");
+	elmnt.textContent = style.name;
+	elmnt.style.fontFamily = style.font;
+	elmnt.style.color = style.color;
+}
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Passing an object into a function
+
+// applyStyle(styles[0]);
+
+// ——————————————————————
+
+// A random style on click
+
+// let btn = document.querySelector('.clicky');
+// btn.addEventListener('click', function() {
+// 	let i = Math.floor(Math.random() * styles.length);
+// 	applyStyle(styles[i]);
+// });
+
+// ——————————————————————
+
+// Using the specimen object
+
+// let elmnt = document.querySelector("#myElement");
+// elmnt.textContent = specimen.text;
+// elmnt.style.fontSize = `${specimen.size}px`;
+// if (specimen.italic) {
+// 	elmnt.style.fontStyle = "italic";
+// }
+=== INFO ===
+For more information about objects, read [this article](https://www.w3schools.com/js/js_objects.asp)

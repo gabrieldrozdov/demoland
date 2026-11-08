@@ -1,0 +1,97 @@
+=== TITLE ===
+Example: dice roller
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="die">?</div>
+	<p id="message">Roll the die!</p>
+	<p id="average"></p>
+
+	<button class="roll">Roll</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: sans-serif;
+	padding: 40px;
+}
+#die {
+	font-size: 160px;
+	line-height: 1;
+}
+p {
+	font-size: 24px;
+	margin-top: 20px;
+}
+.roll {
+	font-size: 24px;
+	padding: 10px 20px;
+	margin-top: 40px;
+}
+=== FILE script.js ===
+function randomBetween(min, max) {
+	return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+let die = document.querySelector("#die");
+let message = document.querySelector("#message");
+let average = document.querySelector("#average");
+let rollBtn = document.querySelector(".roll");
+
+let total = 0;
+let rolls = 0;
+
+function roll() {
+	let result = randomBetween(1, 6);
+	die.textContent = result;
+	
+	if (result == 6) {
+		message.textContent = "You rolled a 6!";
+	} else if (result == 1) {
+		message.textContent = "Ouch, a 1.";
+	} else {
+		message.textContent = `You rolled a ${result}.`;
+	}
+	
+	// Keep track of the average, rounded to 1 decimal place
+	total = total + result;
+	rolls = rolls + 1;
+	let avg = Math.round(total / rolls * 10) / 10;
+	average.textContent = `Rolls: ${rolls} / Average: ${avg}`;
+}
+
+rollBtn.addEventListener('click', roll);

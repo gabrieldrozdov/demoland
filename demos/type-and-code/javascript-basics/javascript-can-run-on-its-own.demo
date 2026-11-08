@@ -1,0 +1,57 @@
+=== TITLE ===
+JavaScript can run on its own
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": false
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<!-- Visible HTML content -->
+	<div id="scream" class="txt">AH</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+.txt {
+	font-size: 40px;
+	font-family: sans-serif;
+	margin: 40px;
+	overflow-wrap: break-word;
+}
+=== FILE script.js ===
+function screamSomething() {
+	let scream = document.querySelector('#scream');
+	scream.textContent += "H";
+}
+
+setInterval(screamSomething, 50);

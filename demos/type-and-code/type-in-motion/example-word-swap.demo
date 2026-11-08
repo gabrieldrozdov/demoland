@@ -1,0 +1,127 @@
+=== TITLE ===
+Example: word swap
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement"></div>
+
+	<p class="hint">Click anywhere!</p>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: sans-serif;
+	font-weight: bold;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	cursor: pointer;
+	user-select: none;
+}
+#myElement {
+	font-size: 120px;
+	/* Hide letters while they’re outside the box, so they seem to slide in and out of a slot */
+	overflow: hidden;
+}
+.hint {
+	font-size: 14px;
+	font-weight: normal;
+	opacity: 0.5;
+}
+.letter {
+	display: inline-block;
+	white-space: pre;
+}
+
+@keyframes enter {
+	0% {
+		transform: translateY(100%);
+	}
+	100% {
+		transform: translateY(0%);
+	}
+}
+
+@keyframes exit {
+	0% {
+		transform: translateY(0%);
+	}
+	100% {
+		transform: translateY(-100%);
+	}
+}
+
+.enter {
+	animation: enter 0.4s ease-out both;
+}
+.exit {
+	animation: exit 0.4s ease-in both;
+}
+=== FILE script.js ===
+let words = ["Type", "Motion", "Rhythm", "Timing", "Delight"];
+let elmnt = document.querySelector("#myElement");
+let current = 0;
+
+// Show a word, with each letter entering a little after the one before it
+function showWord(word) {
+	elmnt.innerHTML = "";
+	word.split("").forEach(function(character, i) {
+		elmnt.innerHTML += `<span class="letter enter" style="animation-delay: ${i * 0.05}s;">${character}</span>`;
+	});
+}
+
+// Send the letters out, then bring in the next word
+function swap() {
+	document.querySelectorAll(".letter").forEach(function(letter, i) {
+		letter.classList.remove("enter");
+		letter.classList.add("exit");
+		letter.style.animationDelay = `${i * 0.05}s`;
+	});
+
+	setTimeout(function() {
+		current = current + 1;
+		if (current >= words.length) {
+			current = 0;
+		}
+		showWord(words[current]);
+	}, 700);
+}
+
+document.addEventListener('click', swap);
+showWord(words[current]);

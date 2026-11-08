@@ -1,0 +1,87 @@
+=== TITLE ===
+Changing HTML and CSS
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Change me!</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 24px;
+	margin: 40px;
+}
+.some-class {
+	font-family: sans-serif;
+	background-color: red;
+}
+=== FILE script.js ===
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Targeting an element
+
+// let myElement = document.querySelector("#myElement");
+
+// ——————————————————————
+
+// Changing HTML
+
+// myElement.textContent = "<button>Hello world!</button>";
+// myElement.innerHTML = "<button>Hello world!</button>";
+
+// ——————————————————————
+
+// Changing CSS
+
+// myElement.style.fontSize = "100px";
+// myElement.classList.add('some-class');

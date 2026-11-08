@@ -1,0 +1,77 @@
+=== TITLE ===
+Example: font name generator
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="fontName">Neue Grotesk Bold</div>
+
+	<button class="generate">Generate a font name</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	padding: 40px;
+}
+#fontName {
+	font-size: 80px;
+	line-height: 1.1;
+	min-height: 2.2em;
+}
+.generate {
+	font-size: 24px;
+	padding: 10px 20px;
+	margin-top: 40px;
+}
+=== FILE script.js ===
+let firstWords = ["Neue", "Super", "Grand", "Tiny", "Royal", "Mega", "Retro"];
+let secondWords = ["Grotesk", "Serif", "Mono", "Gothic", "Sans", "Script", "Slab"];
+let styles = ["Light", "Bold", "Italic", "Black", "Condensed", "Wide"];
+let fonts = ["serif", "sans-serif", "monospace", "cursive"];
+
+let fontName = document.querySelector("#fontName");
+let generateBtn = document.querySelector(".generate");
+
+function randomItem(array) {
+	return array[Math.floor(Math.random() * array.length)];
+}
+
+function generate() {
+	fontName.textContent = `${randomItem(firstWords)} ${randomItem(secondWords)} ${randomItem(styles)}`;
+	fontName.style.fontFamily = randomItem(fonts);
+}
+
+generateBtn.addEventListener('click', generate);

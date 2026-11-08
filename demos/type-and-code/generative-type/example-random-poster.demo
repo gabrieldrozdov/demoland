@@ -1,0 +1,75 @@
+=== TITLE ===
+Example: random poster
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="word">Click anywhere!</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: sans-serif;
+	height: 100dvh;
+	overflow: hidden;
+	cursor: pointer;
+	transition: background-color 0.3s;
+}
+#word {
+	position: absolute;
+	white-space: nowrap;
+	font-weight: bold;
+	transition: 0.3s;
+}
+=== FILE script.js ===
+function randomBetween(min, max) {
+	return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+let body = document.querySelector("body");
+let word = document.querySelector("#word");
+
+function randomize() {
+	word.style.fontSize = `${randomBetween(40, 160)}px`;
+	word.style.left = `${randomBetween(0, 50)}vw`;
+	word.style.top = `${randomBetween(0, 70)}vh`;
+	word.style.transform = `rotate(${randomBetween(-30, 30)}deg)`;
+	word.style.color = `hsl(${randomBetween(0, 360)}, 100%, 40%)`;
+	body.style.backgroundColor = `hsl(${randomBetween(0, 360)}, 100%, 90%)`;
+}
+
+document.addEventListener('click', randomize);
+randomize();

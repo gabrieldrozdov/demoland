@@ -256,6 +256,19 @@ function homeFor(b, c, id) {
 	return `demos/${books()[b].id}/${books()[b].chapters[c].id}/${id}.demo`;
 }
 
+// every demo in the collection in site order, unlisted ones included since this is where they get worked on ~ the topbar arrows step through it
+function demoSequence() {
+	const out = [];
+	books().forEach(function (book) {
+		(book.chapters || []).forEach(function (chapter) {
+			(chapter.demos || []).forEach(function (item) {
+				out.push(item.file);
+			});
+		});
+	});
+	return out;
+}
+
 // ———————————————————————————
 // THE OPEN DEMO
 // ———————————————————————————
@@ -285,6 +298,22 @@ function syncLocation() {
 	else url.searchParams.delete("file");
 	window.history.replaceState(null, "", url.pathname + url.search + url.hash);
 	document.title = `${api.name()} \\ Dev`;
+	syncArrows();
+}
+// the arrows open the demo before / after this one; a draft, the template or an unsaved demo isn't in the sequence, so both are off
+function stepDemo(step) {
+	const list = demoSequence();
+	const i = list.indexOf(current);
+	if (i === -1 || !list[i + step]) return;
+	openFile(list[i + step]);
+}
+function syncArrows() {
+	const list = demoSequence();
+	const i = list.indexOf(current);
+	const prev = document.getElementById("dev-prev");
+	const next = document.getElementById("dev-next");
+	if (prev) prev.disabled = i <= 0;
+	if (next) next.disabled = i === -1 || i >= list.length - 1;
 }
 async function openFile(file) {
 	if (api.unsaved() && !window.confirm("There are unsaved changes! Opening a demo will erase them. Open it anyway?"))
@@ -1255,6 +1284,25 @@ export async function startDev(handles) {
 		el.title = tips[id];
 		el.setAttribute("data-tooltip", tips[id]);
 	});
+	// prev / next arrows at the end of the topbar, after Download, borrowing the site arrows' icons (those stay hidden here, since they follow the published site)
+	const download = document.getElementById("tb-download");
+	if (download) {
+		const arrow = function (id, tip, from, step) {
+			const el = document.createElement("button");
+			el.type = "button";
+			el.className = "tb-arrow";
+			el.id = id;
+			el.title = tip;
+			el.setAttribute("data-tooltip", tip);
+			const svg = document.querySelector(`#${from} svg`);
+			if (svg) el.innerHTML = svg.outerHTML;
+			el.onclick = function () {
+				stepDemo(step);
+			};
+			return el;
+		};
+		download.after(arrow("dev-prev", "Previous demo", "tb-prev", -1), arrow("dev-next", "Next demo", "tb-next", 1));
+	}
 	window.addEventListener("keydown", function (e) {
 		if ((e.key === "s" || e.key === "S") && (e.metaKey || e.ctrlKey) && !e.altKey) {
 			e.preventDefault();

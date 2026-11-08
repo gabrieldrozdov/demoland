@@ -1,0 +1,80 @@
+=== TITLE ===
+Example: dark mode
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<button class="toggle">Dark mode</button>
+
+	<p>Click the button to switch between light mode and dark mode. A variable remembers which mode we’re in, and a conditional decides what to do next.</p>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: sans-serif;
+	padding: 40px;
+}
+p {
+	font-size: 32px;
+	max-width: 800px;
+	margin-top: 40px;
+}
+.toggle {
+	font-size: 20px;
+	padding: 10px 20px;
+}
+.dark {
+	background-color: black;
+	color: white;
+}
+=== FILE script.js ===
+let isDark = false;
+let body = document.querySelector("body");
+let toggleBtn = document.querySelector(".toggle");
+
+function toggleDarkMode() {
+	isDark = !isDark;
+	
+	if (isDark) {
+		body.classList.add("dark");
+		toggleBtn.textContent = "Light mode";
+	} else {
+		body.classList.remove("dark");
+		toggleBtn.textContent = "Dark mode";
+	}
+}
+
+toggleBtn.addEventListener('click', toggleDarkMode);

@@ -1,0 +1,116 @@
+=== TITLE ===
+CSS variables
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<h1>Type and code</h1>
+
+	<p>Everything blue on this page uses the same CSS variable.</p>
+
+	<button class="clicky">Change color</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+/* CSS variables start with -- and are usually set on :root, so the whole page can use them */
+:root {
+	--accent: blue;
+	--size: 60px;
+}
+
+h1 {
+	font-size: var(--size);
+	color: var(--accent);
+	margin: 40px;
+}
+p {
+	font-size: 24px;
+	margin: 40px;
+	padding-left: 20px;
+	border-left: 4px solid var(--accent);
+}
+.clicky {
+	margin: 40px;
+	font-size: 24px;
+	padding: 10px 20px;
+	color: white;
+	background-color: var(--accent);
+	border: none;
+}
+=== FILE script.js ===
+// :root is the very top of the page, where our CSS variables live
+let root = document.querySelector(":root");
+
+// Changing a variable changes every place that uses it
+function setAccent(color) {
+	root.style.setProperty("--accent", color);
+}
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Changing one variable updates the heading, the border, and the button all at once
+
+// setAccent("red");
+
+// ——————————————————————
+
+// A random accent color on click
+
+// let btn = document.querySelector('.clicky');
+// btn.addEventListener('click', function() {
+// 	let hue = Math.floor(Math.random() * 361);
+// 	setAccent(`hsl(${hue}, 100%, 40%)`);
+// });
+
+// ——————————————————————
+
+// Changing more than one variable at once
+
+// let heading = document.querySelector('h1');
+// heading.addEventListener('mouseenter', function() {
+// 	root.style.setProperty("--size", "100px");
+// 	setAccent("orange");
+// });
+=== INFO ===
+For more information about changing CSS variables with JavaScript, read [this article](https://www.w3schools.com/css/css3_variables_javascript.asp)

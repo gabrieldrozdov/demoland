@@ -1,0 +1,118 @@
+=== TITLE ===
+The keyboard
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Click here, then press a key!</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: sans-serif;
+	min-height: 100dvh;
+}
+#myElement {
+	font-size: 60px;
+	margin: 40px;
+}
+=== FILE script.js ===
+let elmnt = document.querySelector("#myElement");
+
+// keydown happens every time a key is pressed
+// The event object tells us which key it was with event.key
+document.addEventListener('keydown', function(event) {
+	console.log(event.key);
+});
+
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Showing the key that was pressed
+
+// document.addEventListener('keydown', function(event) {
+// 	elmnt.textContent = event.key;
+// });
+
+// ——————————————————————
+
+// Typing: adding each key to a string
+// Special keys like Shift have longer names, so we only add keys that are one character long
+// slice(0, -1) removes the last character
+
+// let typed = "";
+// document.addEventListener('keydown', function(event) {
+// 	if (event.key.length == 1) {
+// 		typed = typed + event.key;
+// 	} else if (event.key == "Backspace") {
+// 		typed = typed.slice(0, -1);
+// 	}
+// 	elmnt.textContent = typed;
+// });
+
+// ——————————————————————
+
+// Doing something different for specific keys
+
+// let size = 60;
+// document.addEventListener('keydown', function(event) {
+// 	if (event.key == "ArrowUp") {
+// 		size = size + 10;
+// 	} else if (event.key == "ArrowDown") {
+// 		size = size - 10;
+// 	}
+// 	elmnt.style.fontSize = `${size}px`;
+// });
+
+// ——————————————————————
+
+// keyup happens when a key is let go
+
+// document.addEventListener('keyup', function(event) {
+// 	console.log(`You let go of ${event.key}`);
+// });
+=== INFO ===
+For more information about keyboard events, read [this article](https://www.w3schools.com/jsref/obj_keyboardevent.asp)
+
+Remember to click on the preview first, so it can hear your keyboard!

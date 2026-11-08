@@ -1,0 +1,133 @@
+=== TITLE ===
+Inputs and the mouse
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import a variable font from Google Fonts -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div class="controls">
+		<input type="text" id="textInput" value="Type here">
+		<input type="range" id="sizeSlider" min="10" max="200" value="80">
+	</div>
+
+	<div id="myElement">Type here</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: "Inter", sans-serif;
+}
+.controls {
+	display: flex;
+	gap: 20px;
+	margin: 40px;
+}
+input {
+	font-size: 20px;
+}
+#myElement {
+	font-size: 80px;
+	font-weight: 400;
+	margin: 40px;
+}
+=== FILE script.js ===
+let elmnt = document.querySelector("#myElement");
+let textInput = document.querySelector("#textInput");
+let sizeSlider = document.querySelector("#sizeSlider");
+
+// .value gets whatever is currently in an input
+function updateText() {
+	elmnt.textContent = textInput.value;
+}
+
+// A slider’s value is a string, even though it looks like a number!
+function updateSize() {
+	elmnt.style.fontSize = `${sizeSlider.value}px`;
+}
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Running a function when an input changes
+// The input event happens every time the value changes
+
+// textInput.addEventListener('input', updateText);
+// sizeSlider.addEventListener('input', updateSize);
+
+// ——————————————————————
+
+// Tracking the mouse (this logs a lot!)
+// The browser passes an event object into our function as an argument
+// It has info about what just happened, like where the mouse is
+
+// document.addEventListener('mousemove', function(event) {
+// 	console.log(event.clientX, event.clientY);
+// });
+
+// ——————————————————————
+
+// Making the text follow the mouse
+// clientX and clientY are how far the mouse is from the top left corner, in pixels
+
+// document.addEventListener('mousemove', function(event) {
+// 	elmnt.style.position = "fixed";
+// 	elmnt.style.left = `${event.clientX}px`;
+// 	elmnt.style.top = `${event.clientY}px`;
+// });
+
+// ——————————————————————
+
+// Doing something when the mouse moves onto (or off of) an element
+
+// elmnt.addEventListener('mouseenter', function() {
+// 	elmnt.style.fontWeight = 900;
+// });
+// elmnt.addEventListener('mouseleave', function() {
+// 	elmnt.style.fontWeight = 100;
+// });
+=== INFO ===
+For more information about input events, read [this article](https://www.w3schools.com/jsref/event_oninput.asp)
+
+For more information about mouse events, read [this article](https://www.w3schools.com/jsref/obj_mouseevent.asp)

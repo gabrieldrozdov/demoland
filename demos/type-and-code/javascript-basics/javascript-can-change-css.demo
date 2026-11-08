@@ -1,0 +1,84 @@
+=== TITLE ===
+JavaScript can change CSS
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": false
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<!-- Visible HTML content -->
+	<div id="pretty" class="txt">I wanna be pretty</div>
+	
+	<button id="prettyButton" class="btn">
+		Make it pretty
+	</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+.txt {
+	font-size: 40px;
+	font-family: sans-serif;
+	margin: 40px;
+	overflow-wrap: break-word;
+}
+.btn {
+	margin: 40px;
+	padding: 20px;
+	font-size: 24px;
+	font-family: sans-serif;
+}
+=== FILE script.js ===
+function makeItPretty() {
+	let pretty = document.querySelector('#pretty');
+	pretty.style.color = "blue";
+	pretty.style.backgroundColor = "cyan";
+	pretty.style.padding = "80px 20px";
+	pretty.style.fontSize = "64px";
+	pretty.style.borderRadius = "50%";
+	pretty.style.textAlign = "center";
+	pretty.style.transform = "rotate(-10deg)";
+	pretty.textContent = "Now I’m pretty!";
+
+	setTimeout(makeItNormal, 1000);
+}
+
+function makeItNormal() {
+	let pretty = document.querySelector('#pretty');
+	pretty.style = "";
+	pretty.textContent = "Now I’m normal :(";
+}
+
+
+let prettyButton = document.querySelector("#prettyButton");
+prettyButton.addEventListener('click', makeItPretty);

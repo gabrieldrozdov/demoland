@@ -1,0 +1,141 @@
+=== TITLE ===
+Staggering
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Staggered!</div>
+
+	<button class="clicky">Replay</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-size: 80px;
+	margin: 60px 40px 20px;
+}
+.clicky {
+	display: block;
+	margin: 40px;
+	font-size: 40px;
+}
+.letter {
+	display: inline-block;
+	white-space: pre;
+}
+
+@keyframes drop-in {
+	0% {
+		opacity: 0;
+		transform: translateY(-50px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0px);
+	}
+}
+
+/* "both" keeps each letter hidden until its animation starts */
+.drop-in {
+	animation: drop-in 0.5s ease-out both;
+}
+=== FILE script.js ===
+function splitLetters() {
+	let elmnt = document.querySelector("#myElement");
+	let characters = elmnt.textContent.split("");
+	elmnt.innerHTML = "";
+	characters.forEach(function(character) {
+		elmnt.innerHTML += `<span class="letter">${character}</span>`;
+	});
+}
+
+splitLetters();
+let letters = document.querySelectorAll(".letter");
+
+
+
+
+
+
+
+
+// ——————————————————————
+// EXAMPLES
+// ——————————————————————
+
+// Animating every letter at the same time
+
+// letters.forEach(function(letter) {
+// 	letter.classList.add("drop-in");
+// });
+
+// ——————————————————————
+
+// Staggering: each letter starts a little later than the one before it
+// i is each letter’s position, so i * 0.1 gives delays of 0s, 0.1s, 0.2s, and so on
+
+// letters.forEach(function(letter, i) {
+// 	letter.style.animationDelay = `${i * 0.1}s`;
+// 	letter.classList.add("drop-in");
+// });
+
+// ——————————————————————
+
+// Random delays instead of staggered ones
+
+// letters.forEach(function(letter) {
+// 	letter.style.animationDelay = `${Math.random()}s`;
+// 	letter.classList.add("drop-in");
+// });
+
+// ——————————————————————
+
+// Replaying on click: remove the class, then add it back a moment later
+// (the browser needs a moment to notice the class is gone)
+
+// let btn = document.querySelector('.clicky');
+// btn.addEventListener('click', function() {
+// 	letters.forEach(function(letter) {
+// 		letter.classList.remove("drop-in");
+// 	});
+// 	setTimeout(function() {
+// 		letters.forEach(function(letter) {
+// 			letter.classList.add("drop-in");
+// 		});
+// 	}, 50);
+// });
+=== INFO ===
+For more information about animation delays, read [this article](https://www.w3schools.com/cssref/css3_pr_animation-delay.php)

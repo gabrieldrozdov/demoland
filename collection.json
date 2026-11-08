@@ -506,6 +506,380 @@
 							"file": "demos/type-and-code/advanced-css/exercise-digital-museum.demo"
 						}
 					]
+				},
+				{
+					"id": "javascript-basics",
+					"title": "JavaScript basics",
+					"description": "Let’s bring our websites to life with JavaScript!",
+					"demos": [
+						{
+							"id": "javascript-can-change-html",
+							"title": "JavaScript can change HTML",
+							"file": "demos/type-and-code/javascript-basics/javascript-can-change-html.demo"
+						},
+						{
+							"id": "javascript-is-interactive",
+							"title": "JavaScript is interactive",
+							"file": "demos/type-and-code/javascript-basics/javascript-is-interactive.demo"
+						},
+						{
+							"id": "javascript-can-do-math",
+							"title": "JavaScript can do math",
+							"file": "demos/type-and-code/javascript-basics/javascript-can-do-math.demo"
+						},
+						{
+							"id": "javascript-can-use-logic",
+							"title": "JavaScript can use logic",
+							"file": "demos/type-and-code/javascript-basics/javascript-can-use-logic.demo"
+						},
+						{
+							"id": "javascript-can-run-on-its-own",
+							"title": "JavaScript can run on its own",
+							"file": "demos/type-and-code/javascript-basics/javascript-can-run-on-its-own.demo"
+						},
+						{
+							"id": "javascript-can-change-css",
+							"title": "JavaScript can change CSS",
+							"file": "demos/type-and-code/javascript-basics/javascript-can-change-css.demo"
+						},
+						{
+							"id": "javascript-can-make-art",
+							"title": "JavaScript can make art",
+							"file": "demos/type-and-code/javascript-basics/javascript-can-make-art.demo"
+						},
+						{
+							"id": "javascript-can-make-music",
+							"title": "JavaScript can make music",
+							"file": "demos/type-and-code/javascript-basics/javascript-can-make-music.demo"
+						},
+						{
+							"id": "javascript-can-make-tools",
+							"title": "JavaScript can make tools",
+							"file": "demos/type-and-code/javascript-basics/javascript-can-make-tools.demo"
+						},
+						{
+							"id": "what-are-we-doing-today",
+							"title": "What are we doing today?",
+							"file": "demos/type-and-code/javascript-basics/what-are-we-doing-today.demo"
+						},
+						{
+							"id": "variables-and-operators",
+							"title": "Variables and operators",
+							"file": "demos/type-and-code/javascript-basics/variables-and-operators.demo"
+						},
+						{
+							"id": "changing-html-and-css",
+							"title": "Changing HTML and CSS",
+							"file": "demos/type-and-code/javascript-basics/changing-html-and-css.demo"
+						},
+						{
+							"id": "storing-code-in-functions",
+							"title": "Storing code in functions",
+							"file": "demos/type-and-code/javascript-basics/storing-code-in-functions.demo"
+						},
+						{
+							"id": "running-functions",
+							"title": "Running functions",
+							"file": "demos/type-and-code/javascript-basics/running-functions.demo"
+						},
+						{
+							"id": "functions-with-arguments",
+							"title": "Functions with arguments",
+							"file": "demos/type-and-code/javascript-basics/functions-with-arguments.demo"
+						},
+						{
+							"id": "diagnosing-bugs",
+							"title": "Diagnosing bugs",
+							"file": "demos/type-and-code/javascript-basics/diagnosing-bugs.demo"
+						},
+						{
+							"id": "diagnosing-bugs-fixed",
+							"title": "Diagnosing bugs (fixed)",
+							"file": "demos/type-and-code/javascript-basics/diagnosing-bugs-fixed.demo"
+						},
+						{
+							"id": "exercise-type-specimen",
+							"title": "Exercise: type specimen",
+							"file": "demos/type-and-code/javascript-basics/exercise-type-specimen.demo"
+						}
+					]
+				},
+				{
+					"id": "generative-type",
+					"title": "Generative type",
+					"description": "Let’s make type that’s different every time!",
+					"hidden": true,
+					"demos": [
+						{
+							"id": "javascript-can-bring-type-to-life",
+							"title": "JavaScript can bring type to life",
+							"file": "demos/type-and-code/generative-type/javascript-can-bring-type-to-life.demo"
+						},
+						{
+							"id": "exercise-type-specimen-solution",
+							"title": "Exercise: type specimen (solution)",
+							"file": "demos/type-and-code/generative-type/exercise-type-specimen-solution.demo"
+						},
+						{
+							"id": "template-literals",
+							"title": "Template literals",
+							"file": "demos/type-and-code/generative-type/template-literals.demo"
+						},
+						{
+							"id": "example-type-card",
+							"title": "Example: type card",
+							"file": "demos/type-and-code/generative-type/example-type-card.demo"
+						},
+						{
+							"id": "conditionals",
+							"title": "Conditionals",
+							"file": "demos/type-and-code/generative-type/conditionals.demo"
+						},
+						{
+							"id": "example-dark-mode",
+							"title": "Example: dark mode",
+							"file": "demos/type-and-code/generative-type/example-dark-mode.demo"
+						},
+						{
+							"id": "example-size-checker",
+							"title": "Example: size checker",
+							"file": "demos/type-and-code/generative-type/example-size-checker.demo"
+						},
+						{
+							"id": "randomization",
+							"title": "Randomization",
+							"file": "demos/type-and-code/generative-type/randomization.demo"
+						},
+						{
+							"id": "example-random-poster",
+							"title": "Example: random poster",
+							"file": "demos/type-and-code/generative-type/example-random-poster.demo"
+						},
+						{
+							"id": "example-dice-roller",
+							"title": "Example: dice roller",
+							"file": "demos/type-and-code/generative-type/example-dice-roller.demo"
+						},
+						{
+							"id": "arrays",
+							"title": "Arrays",
+							"file": "demos/type-and-code/generative-type/arrays.demo"
+						},
+						{
+							"id": "example-font-name-generator",
+							"title": "Example: font name generator",
+							"file": "demos/type-and-code/generative-type/example-font-name-generator.demo"
+						},
+						{
+							"id": "loops",
+							"title": "Loops",
+							"file": "demos/type-and-code/generative-type/loops.demo"
+						},
+						{
+							"id": "example-type-scale",
+							"title": "Example: type scale",
+							"file": "demos/type-and-code/generative-type/example-type-scale.demo"
+						},
+						{
+							"id": "example-font-comparison",
+							"title": "Example: font comparison",
+							"file": "demos/type-and-code/generative-type/example-font-comparison.demo"
+						},
+						{
+							"id": "splitting-text-into-letters",
+							"title": "Splitting text into letters",
+							"file": "demos/type-and-code/generative-type/splitting-text-into-letters.demo"
+						},
+						{
+							"id": "example-rainbow-letters",
+							"title": "Example: rainbow letters",
+							"file": "demos/type-and-code/generative-type/example-rainbow-letters.demo"
+						},
+						{
+							"id": "objects",
+							"title": "Objects",
+							"file": "demos/type-and-code/generative-type/objects.demo"
+						},
+						{
+							"id": "example-font-cards",
+							"title": "Example: font cards",
+							"file": "demos/type-and-code/generative-type/example-font-cards.demo"
+						},
+						{
+							"id": "inputs-and-the-mouse",
+							"title": "Inputs and the mouse",
+							"file": "demos/type-and-code/generative-type/inputs-and-the-mouse.demo"
+						},
+						{
+							"id": "example-type-tester",
+							"title": "Example: type tester",
+							"file": "demos/type-and-code/generative-type/example-type-tester.demo"
+						},
+						{
+							"id": "example-hover-previews",
+							"title": "Example: hover previews",
+							"file": "demos/type-and-code/generative-type/example-hover-previews.demo"
+						},
+						{
+							"id": "css-variables",
+							"title": "CSS variables",
+							"file": "demos/type-and-code/generative-type/css-variables.demo"
+						},
+						{
+							"id": "example-theme-picker",
+							"title": "Example: theme picker",
+							"file": "demos/type-and-code/generative-type/example-theme-picker.demo"
+						},
+						{
+							"id": "exercise-random-typesetter",
+							"title": "Exercise: random typesetter",
+							"file": "demos/type-and-code/generative-type/exercise-random-typesetter.demo"
+						}
+					]
+				},
+				{
+					"id": "type-in-motion",
+					"title": "Type in motion",
+					"description": "Let’s make type move!",
+					"hidden": true,
+					"demos": [
+						{
+							"id": "javascript-can-make-type-move",
+							"title": "JavaScript can make type move",
+							"file": "demos/type-and-code/type-in-motion/javascript-can-make-type-move.demo"
+						},
+						{
+							"id": "exercise-random-typesetter-solution",
+							"title": "Exercise: random typesetter (solution)",
+							"file": "demos/type-and-code/type-in-motion/exercise-random-typesetter-solution.demo"
+						},
+						{
+							"id": "triggering-animations",
+							"title": "Triggering animations",
+							"file": "demos/type-and-code/type-in-motion/triggering-animations.demo"
+						},
+						{
+							"id": "example-pop-on-hover",
+							"title": "Example: pop on hover",
+							"file": "demos/type-and-code/type-in-motion/example-pop-on-hover.demo"
+						},
+						{
+							"id": "example-pop-up-message",
+							"title": "Example: pop-up message",
+							"file": "demos/type-and-code/type-in-motion/example-pop-up-message.demo"
+						},
+						{
+							"id": "staggering",
+							"title": "Staggering",
+							"file": "demos/type-and-code/type-in-motion/staggering.demo"
+						},
+						{
+							"id": "example-staggered-entrance",
+							"title": "Example: staggered entrance",
+							"file": "demos/type-and-code/type-in-motion/example-staggered-entrance.demo"
+						},
+						{
+							"id": "example-word-swap",
+							"title": "Example: word swap",
+							"file": "demos/type-and-code/type-in-motion/example-word-swap.demo"
+						},
+						{
+							"id": "sequencing-with-timers",
+							"title": "Sequencing with timers",
+							"file": "demos/type-and-code/type-in-motion/sequencing-with-timers.demo"
+						},
+						{
+							"id": "example-typing-effect",
+							"title": "Example: typing effect",
+							"file": "demos/type-and-code/type-in-motion/example-typing-effect.demo"
+						},
+						{
+							"id": "example-title-sequence",
+							"title": "Example: title sequence",
+							"file": "demos/type-and-code/type-in-motion/example-title-sequence.demo"
+						},
+						{
+							"id": "the-keyboard",
+							"title": "The keyboard",
+							"file": "demos/type-and-code/type-in-motion/the-keyboard.demo"
+						},
+						{
+							"id": "example-typewriter",
+							"title": "Example: typewriter",
+							"file": "demos/type-and-code/type-in-motion/example-typewriter.demo"
+						},
+						{
+							"id": "example-keyboard-type-tester",
+							"title": "Example: keyboard type tester",
+							"file": "demos/type-and-code/type-in-motion/example-keyboard-type-tester.demo"
+						},
+						{
+							"id": "leaving-marks",
+							"title": "Leaving marks",
+							"file": "demos/type-and-code/type-in-motion/leaving-marks.demo"
+						},
+						{
+							"id": "example-letter-stamps",
+							"title": "Example: letter stamps",
+							"file": "demos/type-and-code/type-in-motion/example-letter-stamps.demo"
+						},
+						{
+							"id": "example-cursor-trail",
+							"title": "Example: cursor trail",
+							"file": "demos/type-and-code/type-in-motion/example-cursor-trail.demo"
+						},
+						{
+							"id": "time-and-dates",
+							"title": "Time and dates",
+							"file": "demos/type-and-code/type-in-motion/time-and-dates.demo"
+						},
+						{
+							"id": "example-type-clock",
+							"title": "Example: type clock",
+							"file": "demos/type-and-code/type-in-motion/example-type-clock.demo"
+						},
+						{
+							"id": "example-time-of-day",
+							"title": "Example: time of day",
+							"file": "demos/type-and-code/type-in-motion/example-time-of-day.demo"
+						},
+						{
+							"id": "exercise-typing-machine",
+							"title": "Exercise: typing machine",
+							"file": "demos/type-and-code/type-in-motion/exercise-typing-machine.demo"
+						}
+					]
+				},
+				{
+					"id": "type-and-data",
+					"title": "Type and data",
+					"description": "Let’s make type from data!",
+					"hidden": true,
+					"demos": [
+						{
+							"id": "exercise-typing-machine-solution",
+							"title": "Exercise: typing machine (solution)",
+							"file": "demos/type-and-code/type-and-data/exercise-typing-machine-solution.demo"
+						},
+						{
+							"id": "coming-soon",
+							"title": "Coming soon",
+							"file": "demos/type-and-code/type-and-data/coming-soon.demo"
+						}
+					]
+				},
+				{
+					"id": "making-tools",
+					"title": "Making tools",
+					"description": "Let’s make tools for type!",
+					"hidden": true,
+					"demos": [
+						{
+							"id": "coming-soon",
+							"title": "Coming soon",
+							"file": "demos/type-and-code/making-tools/coming-soon.demo"
+						}
+					]
 				}
 			]
 		}

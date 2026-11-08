@@ -1,0 +1,239 @@
+=== TITLE ===
+Exercise: typing machine
+=== CONFIG ===
+{
+	"allowAdd": true,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import a variable font from Google Fonts -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="output"></div>
+
+	<p class="hint">Type anything! Backspace deletes, and Enter clears.</p>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+:root {
+	--accent: black;
+}
+
+body {
+	font-family: "Inter", sans-serif;
+	font-weight: 800;
+	color: var(--accent);
+	min-height: 100dvh;
+	padding: 40px;
+}
+#output {
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 100px;
+	line-height: 1.1;
+}
+.letter {
+	display: inline-block;
+	white-space: pre;
+}
+.hint {
+	position: fixed;
+	bottom: 20px;
+	font-size: 14px;
+	font-weight: 400;
+	opacity: 0.5;
+}
+
+@keyframes drop {
+	0% {
+		opacity: 0;
+		transform: translateY(-80px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0px);
+	}
+}
+
+@keyframes spin {
+	0% {
+		opacity: 0;
+		transform: rotate(-180deg) scale(0);
+	}
+	100% {
+		opacity: 1;
+		transform: rotate(0deg) scale(1);
+	}
+}
+
+@keyframes grow {
+	0% {
+		opacity: 0;
+		transform: scale(3);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes leave {
+	0% {
+		opacity: 1;
+		transform: translateY(0px);
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(80px);
+	}
+}
+
+/* Each class plays one animation ~ "both" keeps a letter hidden until its animation starts */
+.drop {
+	animation: drop 0.4s ease-out both;
+}
+.spin {
+	animation: spin 0.5s ease-out both;
+}
+.grow {
+	animation: grow 0.4s ease-out both;
+}
+
+/* This one comes last, so it wins over the others */
+.leaving {
+	animation: leave 0.4s ease-in both;
+}
+=== FILE script.js ===
+// ——————————————————————
+// TARGETING ELEMENTS
+// ——————————————————————
+
+let root = document.querySelector(":root");
+let output = document.querySelector("#output");
+
+
+
+// ——————————————————————
+// VARIABLES
+// ——————————————————————
+
+// These match the animation classes in style.css
+// TODO: write at least 1 more animation in style.css, and add its class name here
+let animations = ["drop", "spin", "grow"];
+
+
+
+// ——————————————————————
+// FUNCTIONS
+// ——————————————————————
+
+// Add a letter to the end, with a random animation
+function addLetter(character) {
+	// TODO: pick a random animation from the animations array
+
+	// TODO: add a <span> with the class "letter" and your animation’s class to the output
+	// Hint: use insertAdjacentHTML, so the other letters don’t replay their animations
+
+}
+
+// Remove the last letter
+function removeLetter() {
+	let letters = document.querySelectorAll(".letter");
+	// TODO: if there are any letters, remove the last one
+
+}
+
+// Make every letter leave one after another, then clear the output
+function clearLetters() {
+	let letters = document.querySelectorAll(".letter");
+	letters.forEach(function(letter, i) {
+		// TODO: give each letter a slightly longer animation delay than the one before it
+
+		// TODO: add the "leaving" class
+
+	});
+
+	// TODO: once all the letters have left, empty the output
+	// Hint: use setTimeout, and wait a little longer when there are more letters
+
+}
+
+// Pick an accent color depending on the time of day
+function setAccentByTime() {
+	let hours = new Date().getHours();
+	// TODO: use if, else if, and else to set the --accent CSS variable
+	// to a different color for the morning, afternoon, and evening
+
+}
+
+
+
+// ——————————————————————
+// EVENTS
+// ——————————————————————
+
+document.addEventListener('keydown', function(event) {
+	// TODO: if the key is one character long, add it with addLetter()
+
+	// TODO: else if the key is "Backspace", remove the last letter
+
+	// TODO: else if the key is "Enter", clear all the letters
+
+});
+
+
+
+// ——————————————————————
+// START
+// ——————————————————————
+
+setAccentByTime();
+=== INFO ===
+Build a typing machine where every letter you type arrives with its own animation! The animations are already written in `style.css`. Your job is to decide when they play. Look for the `TODO` comments in `script.js` and fill them in.
+
+1. **Add letters.** In `addLetter()`, pick a random animation from the `animations` array and add a `<span>` with that class to the output.
+2. **Remove letters.** In `removeLetter()`, remove the last letter, but only if there are any.
+3. **Clear with style.** In `clearLetters()`, give each letter a slightly longer delay than the one before it and add the `leaving` class. Then empty the output once they’ve all left.
+4. **Hook up the keyboard.** Single-character keys add a letter, Backspace removes one, and Enter clears everything.
+5. **Use the time of day.** In `setAccentByTime()`, set the `--accent` CSS variable to a different color for the morning, afternoon, and evening.
+6. **Write your own animation.** Add a new `@keyframes` and class to `style.css`, then add its name to the `animations` array.
+7. **Make it yours.** Change the font, the colors, and the animations!
+
+Remember to click on the preview first, so it can hear your keyboard. If something isn’t working, check the console for red error messages.
+
+Bonus challenges:
+
+- Click anywhere to stamp a random letter where the mouse is.
+- Use a different animation for spaces, or for capital letters.
+- Make the hint fade in a few seconds after the page loads.

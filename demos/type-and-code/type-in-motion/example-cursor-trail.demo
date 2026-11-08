@@ -1,0 +1,99 @@
+=== TITLE ===
+Example: cursor trail
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<p class="hint">Move your mouse around!</p>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: sans-serif;
+	font-weight: bold;
+	background-color: black;
+	color: white;
+	height: 100dvh;
+	overflow: hidden;
+	user-select: none;
+}
+.hint {
+	font-size: 14px;
+	font-weight: normal;
+	opacity: 0.5;
+	margin: 20px;
+}
+.mark {
+	position: absolute;
+	/* Centers each mark on the mouse */
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+.mark {
+	font-size: 40px;
+	animation: fade-away 1s ease-out forwards;
+}
+
+@keyframes fade-away {
+	0% {
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: translate(-50%, 50%) scale(0.5);
+	}
+}
+=== FILE script.js ===
+let body = document.querySelector("body");
+let letters = "TYPE IN MOTION ".split("");
+let current = 0;
+
+document.addEventListener('mousemove', function(event) {
+	// Leave the next letter of the phrase where the mouse is
+	body.insertAdjacentHTML('beforeend', `<div class="mark" style="left: ${event.clientX}px; top: ${event.clientY}px;">${letters[current]}</div>`);
+
+	// Move on to the next letter, starting over at the end
+	current = current + 1;
+	if (current >= letters.length) {
+		current = 0;
+	}
+});
+
+// Remove each letter once it has faded away
+body.addEventListener('animationend', function(event) {
+	event.target.remove();
+});

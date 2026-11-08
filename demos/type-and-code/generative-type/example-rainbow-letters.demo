@@ -1,0 +1,73 @@
+=== TITLE ===
+Example: rainbow letters
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="myElement">Rainbow letters!</div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#myElement {
+	font-family: sans-serif;
+	font-weight: bold;
+	font-size: 80px;
+	margin: 80px 40px;
+}
+.letter {
+	display: inline-block;
+	white-space: pre;
+}
+=== FILE script.js ===
+let elmnt = document.querySelector("#myElement");
+let characters = elmnt.textContent.split("");
+elmnt.innerHTML = "";
+
+// forEach can also give us the index (i) of each item
+characters.forEach(function(character, i) {
+	// Each letter moves further around the color wheel
+	let hue = i * 25;
+	
+	// Even letters go up, odd letters go down
+	let y = 0;
+	if (i % 2 == 0) {
+		y = -15;
+	} else {
+		y = 15;
+	}
+	
+	elmnt.innerHTML += `<span class="letter" style="color: hsl(${hue}, 100%, 45%); transform: translateY(${y}px);">${character}</span>`;
+});

@@ -1,0 +1,101 @@
+=== TITLE ===
+JavaScript can make music
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": false
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+
+	<!-- Import Tone.js -->
+	<script src="https://cdn.jsdelivr.net/npm/tone@latest/build/Tone.js"></script>
+</head>
+
+<body>
+	<!-- Visible HTML content -->
+	<div id="container"></div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#container {
+	display: flex;
+	width: 100vw;
+	height: 100vh;
+}
+#container div {
+	flex-grow: 1;
+}
+=== FILE script.js ===
+let synth = new Tone.Synth().toDestination();
+function playRandomNote() {
+	Tone.start();
+	let notes = ["C", "D", "E", "F", "G", "A", "B"];
+	let randomOctave = Math.round(Math.random() * 5 + 1);
+	let randomNote = notes[Math.floor(Math.random() * notes.length)];
+	synth.triggerAttackRelease(randomNote + randomOctave, "64n");
+}
+
+let container = document.querySelector("#container");
+
+function generateDivs() {
+
+	container.innerHTML = "";
+
+	// STEP 1: Make this loop run a random number of times, between 0 and 100
+	for (let i=0; i < Math.random()*100; i++) {
+		
+		// STEP 2: Create a <div> element
+		let newElement = document.createElement('div');
+
+		// STEP 3: Complete this template literal with the random red, green, and blue values
+		let red = Math.round(Math.random()*255);
+		let green = Math.round(Math.random()*255);
+		let blue = Math.round(Math.random()*255);
+		newElement.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
+
+		// STEP 4: Add the new element to the container
+		container.append(newElement);
+
+		newElement.addEventListener('mouseenter', function() {
+			playRandomNote();
+
+			// STEP 5: Complete this template literal with the random red, green, and blue values
+			let red = Math.round(Math.random()*255);
+			let green = Math.round(Math.random()*255);
+			let blue = Math.round(Math.random()*255);
+			newElement.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
+		});
+	}
+}
+
+// STEP 6: Use setInterval to run this function every 1000ms
+generateDivs();
+setInterval(generateDivs, 1000);

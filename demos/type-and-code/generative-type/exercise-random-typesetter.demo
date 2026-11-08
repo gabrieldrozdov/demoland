@@ -1,0 +1,194 @@
+=== TITLE ===
+Exercise: random typesetter
+=== CONFIG ===
+{
+	"allowAdd": true,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div class="controls">
+		<input type="text" id="phraseInput" value="Type and code">
+		<button class="randomize">Randomize</button>
+	</div>
+
+	<div id="output"></div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+:root {
+	--accent: red;
+}
+
+body {
+	font-family: sans-serif;
+	padding: 40px;
+}
+.controls {
+	display: flex;
+	gap: 10px;
+	margin-bottom: 40px;
+}
+input, button {
+	font-size: 20px;
+	padding: 5px 10px;
+}
+#output {
+	line-height: 1.2;
+}
+
+/* inline-block lets each letter rotate, and pre keeps the spaces from disappearing */
+.letter {
+	display: inline-block;
+	white-space: pre;
+}
+
+/* Letters with this class use the accent color */
+.special {
+	color: var(--accent);
+}
+=== FILE script.js ===
+// ——————————————————————
+// TARGETING ELEMENTS
+// ——————————————————————
+
+// These are targeted outside of any function,
+// so every function below can use them
+let root = document.querySelector(":root");
+let output = document.querySelector("#output");
+let phraseInput = document.querySelector("#phraseInput");
+// TODO: target the .randomize button
+
+
+
+// ——————————————————————
+// VARIABLES
+// ——————————————————————
+
+// TODO: add at least 3 more fonts to this array
+let fonts = ["serif", "monospace"];
+
+// The settings for our randomization, all in one object
+let settings = {
+	minSize: 40,
+	maxSize: 120,
+	maxRotation: 20
+};
+
+
+
+// ——————————————————————
+// FUNCTIONS
+// ——————————————————————
+
+// Return a random whole number between min and max
+function randomBetween(min, max) {
+	// TODO
+	
+}
+
+// Return a random item from an array
+function randomItem(array) {
+	// TODO (hint: use randomBetween() and array.length)
+	
+}
+
+// Split the phrase into letters, each wrapped in its own span
+function splitLetters() {
+	let characters = phraseInput.value.split("");
+	output.innerHTML = "";
+	// TODO: loop through the characters and add a <span class="letter"> for each one
+	
+}
+
+// Give every letter a random font, size, and rotation
+function randomizeLetters() {
+	let letters = document.querySelectorAll(".letter");
+	letters.forEach(function(letter) {
+		letter.style.fontFamily = randomItem(fonts);
+		
+		// TODO: set a random font size between settings.minSize and settings.maxSize
+		
+		// TODO: set a random rotation between -settings.maxRotation and settings.maxRotation
+		
+		// TODO: write your own rule with a conditional
+		// If a letter matches your rule, add the "special" class to it
+		// Otherwise, remove the "special" class
+		
+	});
+}
+
+// Pick a random accent color
+function randomizeAccent() {
+	// TODO: set the --accent CSS variable to a random hsl() color
+	
+}
+
+
+
+// ——————————————————————
+// EVENTS
+// ——————————————————————
+
+// TODO: when the phrase changes, split the letters and randomize them
+
+
+// TODO: when the button is clicked, randomize the letters and the accent color
+
+
+
+
+// ——————————————————————
+// START
+// ——————————————————————
+
+splitLetters();
+randomizeLetters();
+=== INFO ===
+Build a random typesetter that sets any phrase in a chaotic mix of fonts, sizes, and colors! Most of the code is already set up for you. Look for the `TODO` comments in `script.js` and fill them in.
+
+1. **Finish the helpers.** Fill in `randomBetween()` and `randomItem()`. Both need to `return` a value.
+2. **Split the phrase.** In `splitLetters()`, loop through the characters and add a `<span class="letter">` for each one.
+3. **Randomize the letters.** In `randomizeLetters()`, give each letter a random size and rotation using the `settings` object. Add at least 3 more fonts to the `fonts` array.
+4. **Write a rule.** Use a conditional to add the `special` class to certain letters. It could be a specific letter, all the vowels, or every other letter (hint: `forEach()` can give you each letter’s index too).
+5. **Pick an accent color.** In `randomizeAccent()`, set the `--accent` CSS variable to a random `hsl()` color.
+6. **Hook it up.** When the phrase is typed in, split and randomize the letters. When the button is clicked, randomize the letters and the accent color.
+7. **Make it yours.** Change the settings, style the page, and try different phrases!
+
+Use the console to check your work. If something isn’t working, look for red error messages.
+
+Bonus challenges:
+
+- Use `setInterval()` to randomize the letters automatically.
+- Use the mouse to control `settings.maxRotation`, so the letters get messier as you move right.
+- Split the phrase into words instead of letters.

@@ -56,7 +56,7 @@ import {
 } from "./lib/codemirror.js";
 import { lintFile, renderLintMsg } from "./parts/lint.js?v=b083c6d6";
 import { mediaKind, createMediaView } from "./parts/media.js?v=0f837142";
-import { assemblePreview, buildDoc, resolveFile } from "./parts/preview.js?v=dc7bfb26";
+import { assemblePreview, buildDoc, resolveFile } from "./parts/preview.js?v=6098ca01";
 import { readEmbed } from "./parts/embed.js?v=208ec094";
 import { strBytes, makeZip } from "./parts/zip.js?v=d12a0d56";
 import { fileIconSvg } from "./parts/icons.js?v=785950c8";

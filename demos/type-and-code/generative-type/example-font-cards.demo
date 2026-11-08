@@ -1,0 +1,83 @@
+=== TITLE ===
+Example: font cards
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="cards"></div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 20px;
+	margin: 40px;
+}
+.card {
+	padding: 20px;
+	border: 1px solid lightgray;
+}
+.category {
+	font-family: sans-serif;
+	font-size: 12px;
+	text-transform: uppercase;
+	color: gray;
+}
+.card h2 {
+	font-size: 48px;
+	font-weight: normal;
+	margin: 10px 0px;
+}
+=== FILE script.js ===
+let fonts = [
+	{ name: "Georgia", family: "Georgia, serif", category: "Serif" },
+	{ name: "Arial", family: "Arial, sans-serif", category: "Sans-serif" },
+	{ name: "Courier", family: "'Courier New', monospace", category: "Monospace" },
+	{ name: "Comic Sans", family: "'Comic Sans MS', cursive", category: "Handwriting" }
+];
+
+let cards = document.querySelector("#cards");
+
+fonts.forEach(function(font) {
+	cards.innerHTML += `
+		<div class="card">
+			<p class="category">${font.category}</p>
+			<h2 style="font-family: ${font.family};">${font.name}</h2>
+			<p style="font-family: ${font.family};">The quick brown fox jumps over the lazy dog.</p>
+		</div>
+	`;
+});

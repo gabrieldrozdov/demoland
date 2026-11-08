@@ -1,0 +1,60 @@
+=== TITLE ===
+Example: type scale
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="scale"></div>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+#scale {
+	font-family: serif;
+	margin: 40px;
+}
+p {
+	line-height: 1.2;
+	white-space: nowrap;
+}
+=== FILE script.js ===
+let scale = document.querySelector("#scale");
+let size = 12;
+
+// Each step of the scale is a third bigger than the last one
+for (let i = 0; i < 8; i++) {
+	scale.innerHTML += `<p style="font-size: ${size}px;">${size}px Hamburgefonstiv</p>`;
+	size = Math.round(size * 1.333);
+}

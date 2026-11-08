@@ -1,0 +1,131 @@
+=== TITLE ===
+JavaScript can bring type to life
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import a variable font from Google Fonts -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="container"></div>
+
+	<p class="hint">Move your mouse over the letters, then click!</p>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+:root {
+	--hue: 220;
+}
+
+body {
+	font-family: "Inter", sans-serif;
+	background-color: hsl(var(--hue), 100%, 8%);
+	color: hsl(var(--hue), 100%, 70%);
+	min-height: 100dvh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	overflow: hidden;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 0.5s, color 0.5s;
+}
+#container {
+	font-size: 14vw;
+	line-height: 1;
+	white-space: nowrap;
+}
+.letter {
+	display: inline-block;
+	white-space: pre;
+	font-weight: 100;
+	transition: transform 0.3s, font-weight 0.3s;
+}
+.hint {
+	position: fixed;
+	bottom: 20px;
+	font-size: 14px;
+	opacity: 0.5;
+}
+=== FILE script.js ===
+let words = ["Type", "Code", "Glyph", "Serif", "Kern", "Ligature", "Wow!"];
+let container = document.querySelector("#container");
+let root = document.querySelector(":root");
+
+function randomBetween(min, max) {
+	return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function showWord() {
+	let word = words[randomBetween(0, words.length - 1)];
+	container.innerHTML = "";
+	word.split("").forEach(function(character) {
+		container.innerHTML += `<span class="letter">${character}</span>`;
+	});
+
+	if (word.length > 5) {
+		container.style.fontSize = "10vw";
+	} else {
+		container.style.fontSize = "14vw";
+	}
+
+	root.style.setProperty("--hue", randomBetween(0, 360));
+
+	document.querySelectorAll(".letter").forEach(function(letter) {
+		letter.style.transform = `rotate(${randomBetween(-10, 10)}deg)`;
+		letter.addEventListener("mouseenter", function() {
+			letter.style.fontWeight = 900;
+			setTimeout(function() {
+				letter.style.fontWeight = 100;
+			}, 600);
+		});
+	});
+}
+
+document.addEventListener("click", showWord);
+showWord();
+=== INFO ===
+Move your mouse over the letters, then click!
+
+By the end of today, you’ll know how every part of this works:
+
+- **Arrays** store the list of words
+- **Randomization** picks a word, a color, and a tilt for each letter
+- **Splitting text** turns each word into separate letters
+- **Loops** style every letter one at a time
+- **Conditionals** make long words smaller so they fit
+- **The mouse** makes each letter bold when you touch it
+- **CSS variables** change the colors of the whole page at once

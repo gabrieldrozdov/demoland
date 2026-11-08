@@ -1,0 +1,92 @@
+=== TITLE ===
+Example: type clock
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>	
+	<div id="clock"></div>
+	<p id="date"></p>
+	<p class="hint">Click to change the font</p>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+body {
+	font-family: serif;
+	height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	cursor: pointer;
+	user-select: none;
+}
+#clock {
+	font-size: 15vw;
+	line-height: 1;
+}
+#date {
+	font-family: sans-serif;
+	font-size: 24px;
+	margin-top: 20px;
+}
+.hint {
+	font-family: sans-serif;
+	font-size: 14px;
+	opacity: 0.5;
+	margin-top: 40px;
+}
+=== FILE script.js ===
+let clock = document.querySelector("#clock");
+let date = document.querySelector("#date");
+let fonts = ["serif", "sans-serif", "monospace", "cursive", "Georgia", "Impact"];
+let currentFont = 0;
+
+function tick() {
+	let now = new Date();
+	clock.textContent = now.toLocaleTimeString();
+	date.textContent = now.toDateString();
+}
+
+document.addEventListener('click', function() {
+	currentFont = currentFont + 1;
+	if (currentFont >= fonts.length) {
+		currentFont = 0;
+	}
+	clock.style.fontFamily = fonts[currentFont];
+});
+
+tick();
+setInterval(tick, 1000);

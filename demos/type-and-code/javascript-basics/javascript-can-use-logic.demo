@@ -1,0 +1,76 @@
+=== TITLE ===
+JavaScript can use logic
+=== CONFIG ===
+{
+	"allowAdd": false,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": false
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<head>
+	<!-- Import CSS -->
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<!-- Visible HTML content -->
+
+	<div id="output" class="txt">
+		(waiting for a flip!)
+	</div>
+	
+	<button id="flipButton" class="btn">
+		Flip a coin!
+	</button>
+	
+	<!-- Import JavaScript -->
+	<script src="script.js"></script>
+</body>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Custom styles */
+.txt {
+	font-size: 40px;
+	font-family: sans-serif;
+	margin: 40px;
+}
+.btn {
+	margin: 40px;
+	padding: 20px;
+	font-size: 24px;
+	font-family: sans-serif;
+}
+=== FILE script.js ===
+function flipCoin() {
+	let output = document.querySelector("#output");
+	
+	let num = Math.random();
+	if (num < 0.5) {
+		output.textContent = "It was heads!";
+	} else {
+		output.textContent = "It was tails!";
+	}
+}
+
+let flipButton = document.querySelector("#flipButton");
+flipButton.addEventListener('click', flipCoin);
