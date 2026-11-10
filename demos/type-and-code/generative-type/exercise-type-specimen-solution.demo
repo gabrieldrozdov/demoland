@@ -29,35 +29,28 @@ Exercise: type specimen (solution)
 <body>
 	<h1 id="title">Type specimen</h1>
 
+	<!-- Each row of buttons matches a numbered section in script.js -->
 	<div class="controls">
-		<span>Text:</span>
-		<button class="text-1">Aa</button>
-		<button class="text-2">Word</button>
-		<button class="text-3">Sentence</button>
+		<span>1. Text</span>
+		<button class="word-btn">Word</button>
+		<button class="sentence-btn">Sentence</button>
 	</div>
 
 	<div class="controls">
-		<span>Font:</span>
-		<button class="serif">Serif</button>
-		<button class="sans-serif">Sans-serif</button>
-		<button class="monospace">Monospace</button>
-		<button class="cursive">Cursive</button>
+		<span>2. Font</span>
+		<button class="serif-btn">Serif</button>
+		<button class="mono-btn">Monospace</button>
 	</div>
 
 	<div class="controls">
-		<span>Size:</span>
-		<button class="smaller">Smaller</button>
-		<button class="bigger">Bigger</button>
+		<span>3. Size</span>
+		<button class="smaller-btn">Smaller</button>
+		<button class="bigger-btn">Bigger</button>
 	</div>
 
 	<div class="controls">
-		<span>Color:</span>
-		<button class="invert">Invert</button>
-	</div>
-
-	<div class="labels">
-		<p id="fontLabel">sans-serif</p>
-		<p id="sizeLabel">100px</p>
+		<span>4. Color</span>
+		<button class="invert-btn">Invert</button>
 	</div>
 
 	<div id="specimen">Aa</div>
@@ -91,19 +84,14 @@ body {
 	margin-bottom: 10px;
 }
 .controls span {
-	width: 60px;
+	width: 70px;
 }
 .controls button {
 	font-size: 16px;
 	padding: 5px 10px;
 }
-.labels {
-	display: flex;
-	gap: 20px;
-	margin: 30px 0px;
-	opacity: 0.5;
-}
 #specimen {
+	margin-top: 30px;
 	font-size: 100px;
 	line-height: 1.1;
 }
@@ -117,137 +105,111 @@ body {
 	color: red;
 }
 === FILE script.js ===
-// ——————————————————————
-// TARGETING ELEMENTS
-// ——————————————————————
-
-// These are targeted outside of any function,
-// so every function below can use them
-let body = document.querySelector("body");
-let title = document.querySelector("#title");
+// The specimen is used in every section, so it’s targeted up here
 let specimen = document.querySelector("#specimen");
-let fontLabel = document.querySelector("#fontLabel");
-let sizeLabel = document.querySelector("#sizeLabel");
-
-// Text buttons
-let textBtn1 = document.querySelector(".text-1");
-let textBtn2 = document.querySelector(".text-2");
-let textBtn3 = document.querySelector(".text-3");
-
-// Font buttons
-let serifBtn = document.querySelector(".serif");
-let sansSerifBtn = document.querySelector(".sans-serif");
-let monospaceBtn = document.querySelector(".monospace");
-let cursiveBtn = document.querySelector(".cursive");
-
-// Size buttons
-let smallerBtn = document.querySelector(".smaller");
-let biggerBtn = document.querySelector(".bigger");
-
-// Color buttons
-let invertBtn = document.querySelector(".invert");
 
 
 
 // ——————————————————————
-// VARIABLES
+// 1. CHANGE THE TEXT
+// This section is already done! Use it as an example for the others
 // ——————————————————————
 
-// The current font size (a number, not a string!)
-let fontSize = 100;
+let wordBtn = document.querySelector(".word-btn");
+let sentenceBtn = document.querySelector(".sentence-btn");
 
-
-
-// ——————————————————————
-// FUNCTIONS
-// ——————————————————————
-
-// Change the specimen to whatever text we pass in
 function changeText(newText) {
 	specimen.textContent = newText;
 }
 
-// Change the specimen’s font family and show its name in fontLabel
-function changeFont(fontFamily) {
-	specimen.style.fontFamily = fontFamily;
-	fontLabel.textContent = fontFamily;
-}
-
-// Make the specimen bigger or smaller by some amount
-// Positive numbers make it bigger, negative numbers make it smaller
-function changeSize(amount) {
-	fontSize = fontSize + amount;
-	specimen.style.fontSize = fontSize + "px";
-	sizeLabel.textContent = fontSize + "px";
-}
-
-// Swap the text and background colors
-function invert() {
-	body.classList.toggle("inverted");
-}
-
-// Make the title flash
-function flash() {
-	title.classList.toggle("flash");
-}
-
-
-
-// ——————————————————————
-// EVENTS
-// ——————————————————————
-
-// Text buttons
-textBtn1.addEventListener('click', function() {
-	changeText("Aa");
-});
-textBtn2.addEventListener('click', function() {
+wordBtn.addEventListener('click', function() {
 	changeText("Hamburgefonstiv");
 });
-textBtn3.addEventListener('click', function() {
+
+sentenceBtn.addEventListener('click', function() {
 	changeText("The quick brown fox jumps over the lazy dog");
 });
 
-// Font buttons
+
+
+// ——————————————————————
+// 2. CHANGE THE FONT
+// ——————————————————————
+
+let serifBtn = document.querySelector(".serif-btn");
+let monoBtn = document.querySelector(".mono-btn");
+
+function changeFont(newFont) {
+	specimen.style.fontFamily = newFont;
+}
+
 serifBtn.addEventListener('click', function() {
 	changeFont("serif");
 });
-sansSerifBtn.addEventListener('click', function() {
-	changeFont("sans-serif");
-});
-monospaceBtn.addEventListener('click', function() {
+
+monoBtn.addEventListener('click', function() {
 	changeFont("monospace");
 });
-cursiveBtn.addEventListener('click', function() {
-	changeFont("cursive");
-});
 
-// Size buttons
-smallerBtn.addEventListener('click', function() {
-	changeSize(-10);
-});
+
+
+// ——————————————————————
+// 3. CHANGE THE SIZE
+// ——————————————————————
+
+let smallerBtn = document.querySelector(".smaller-btn");
+let biggerBtn = document.querySelector(".bigger-btn");
+
+// The current font size, as a number
+let fontSize = 100;
+
+function changeSize(amount) {
+	fontSize = fontSize + amount;
+	specimen.style.fontSize = fontSize + "px";
+}
+
 biggerBtn.addEventListener('click', function() {
 	changeSize(10);
 });
 
-// Color buttons
-// No argument, so we can pass in the function directly
+smallerBtn.addEventListener('click', function() {
+	changeSize(-10);
+});
+
+
+
+// ——————————————————————
+// 4. INVERT THE COLORS
+// ——————————————————————
+
+let body = document.querySelector("body");
+let invertBtn = document.querySelector(".invert-btn");
+
+function invert() {
+	body.classList.toggle("inverted");
+}
+
 invertBtn.addEventListener('click', invert);
 
 
 
 // ——————————————————————
-// TIMING
+// 5. TIMING
 // ——————————————————————
+
+let title = document.querySelector("#title");
 
 setTimeout(function() {
 	title.textContent = "Welcome to my type specimen!";
 }, 3000);
 
-setInterval(flash, 1000);
+setInterval(function() {
+	title.classList.toggle("flash");
+}, 1000);
 === INFO ===
 Here’s one way to solve the type specimen exercise! A few things to notice:
 
+- Every section follows the same pattern: target the button, write a function, then run the function on click.
 - `fontSize` is a number, so we add `"px"` to the end to turn it into a CSS value like `"110px"`.
 - Most buttons need the extra `function() { }` wrapper because they pass in an argument. `invert()` doesn’t take one, so we can pass `invert` in directly, without parentheses.
-- `setTimeout()` can take a function written right inside it, just like `addEventListener()`.
+- `setTimeout()` and `setInterval()` can take a function written right inside them, just like `addEventListener()`.

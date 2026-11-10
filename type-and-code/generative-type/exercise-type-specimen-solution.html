@@ -72,7 +72,7 @@
 <div id="info-body"><div class="info-demo-head" data-nav-open role="button" tabindex="0" title="Open the menu"><span class="info-demo-num"><svg viewBox="0 0 100 100"><path d="m80,35.858l-25.858-25.858H20v80h60v-54.142Zm-10,4.142h-20v-20l20,20Zm0,40H30V20h10v30h30v30Z"/></svg><span>Demo 0.2</span></span><h1 class="info-demo-title">Exercise: type specimen (solution)</h1></div><div class="info-files"><h3><svg viewBox="0 0 100 100"><path d="m60,30V10H10v80h80V30h-30Zm-40-10h30v10h-30v-10Zm0,60v-40h60v40H20Z"/></svg> <span>Files in this demo</span></h3><pre class="filetree" id="info-filetree">├─ <span class="ftree-file">index.html</span>
 ├─ <span class="ftree-file">style.css</span>
 └─ <span class="ftree-file">script.js</span></pre></div><p>Here’s one way to solve the type specimen exercise! A few things to notice:</p>
-<ul class="md-ul"><li><span class="md-ul-bullet"><svg viewBox="0 0 100 100"><polygon points="21.15 45 59.7 45 43.45 28.75 50.52 21.68 78.85 50 50.52 78.32 43.45 71.25 59.7 55 21.15 55 21.15 45"/></svg></span><span class="md-li"><code>fontSize</code> is a number, so we add <code>&quot;px&quot;</code> to the end to turn it into a CSS value like <code>&quot;110px&quot;</code>.</span></li><li><span class="md-ul-bullet"><svg viewBox="0 0 100 100"><polygon points="21.15 45 59.7 45 43.45 28.75 50.52 21.68 78.85 50 50.52 78.32 43.45 71.25 59.7 55 21.15 55 21.15 45"/></svg></span><span class="md-li">Most buttons need the extra <code>function() { }</code> wrapper because they pass in an argument. <code>invert()</code> doesn’t take one, so we can pass <code>invert</code> in directly, without parentheses.</span></li><li><span class="md-ul-bullet"><svg viewBox="0 0 100 100"><polygon points="21.15 45 59.7 45 43.45 28.75 50.52 21.68 78.85 50 50.52 78.32 43.45 71.25 59.7 55 21.15 55 21.15 45"/></svg></span><span class="md-li"><code>setTimeout()</code> can take a function written right inside it, just like <code>addEventListener()</code>.</span></li></ul>
+<ul class="md-ul"><li><span class="md-ul-bullet"><svg viewBox="0 0 100 100"><polygon points="21.15 45 59.7 45 43.45 28.75 50.52 21.68 78.85 50 50.52 78.32 43.45 71.25 59.7 55 21.15 55 21.15 45"/></svg></span><span class="md-li">Every section follows the same pattern: target the button, write a function, then run the function on click.</span></li><li><span class="md-ul-bullet"><svg viewBox="0 0 100 100"><polygon points="21.15 45 59.7 45 43.45 28.75 50.52 21.68 78.85 50 50.52 78.32 43.45 71.25 59.7 55 21.15 55 21.15 45"/></svg></span><span class="md-li"><code>fontSize</code> is a number, so we add <code>&quot;px&quot;</code> to the end to turn it into a CSS value like <code>&quot;110px&quot;</code>.</span></li><li><span class="md-ul-bullet"><svg viewBox="0 0 100 100"><polygon points="21.15 45 59.7 45 43.45 28.75 50.52 21.68 78.85 50 50.52 78.32 43.45 71.25 59.7 55 21.15 55 21.15 45"/></svg></span><span class="md-li">Most buttons need the extra <code>function() { }</code> wrapper because they pass in an argument. <code>invert()</code> doesn’t take one, so we can pass <code>invert</code> in directly, without parentheses.</span></li><li><span class="md-ul-bullet"><svg viewBox="0 0 100 100"><polygon points="21.15 45 59.7 45 43.45 28.75 50.52 21.68 78.85 50 50.52 78.32 43.45 71.25 59.7 55 21.15 55 21.15 45"/></svg></span><span class="md-li"><code>setTimeout()</code> and <code>setInterval()</code> can take a function written right inside them, just like <code>addEventListener()</code>.</span></li></ul>
 <a class="info-next" href="../../"><span class="info-next-label">You finished this book!</span><span class="info-next-title">Start another book</span><svg viewBox="0 0 100 100"><polygon points="21.15 45 59.7 45 43.45 28.75 50.52 21.68 78.85 50 50.52 78.32 43.45 71.25 59.7 55 21.15 55 21.15 45"/></svg></a></div>
 <div id="info-shortcuts">
 <div class="sc-head">
@@ -342,35 +342,28 @@ shortcuts and the info panel still work in the meantime.
 &lt;body&gt;
 	&lt;h1 id=&quot;title&quot;&gt;Type specimen&lt;/h1&gt;
 
+	&lt;!-- Each row of buttons matches a numbered section in script.js --&gt;
 	&lt;div class=&quot;controls&quot;&gt;
-		&lt;span&gt;Text:&lt;/span&gt;
-		&lt;button class=&quot;text-1&quot;&gt;Aa&lt;/button&gt;
-		&lt;button class=&quot;text-2&quot;&gt;Word&lt;/button&gt;
-		&lt;button class=&quot;text-3&quot;&gt;Sentence&lt;/button&gt;
+		&lt;span&gt;1. Text&lt;/span&gt;
+		&lt;button class=&quot;word-btn&quot;&gt;Word&lt;/button&gt;
+		&lt;button class=&quot;sentence-btn&quot;&gt;Sentence&lt;/button&gt;
 	&lt;/div&gt;
 
 	&lt;div class=&quot;controls&quot;&gt;
-		&lt;span&gt;Font:&lt;/span&gt;
-		&lt;button class=&quot;serif&quot;&gt;Serif&lt;/button&gt;
-		&lt;button class=&quot;sans-serif&quot;&gt;Sans-serif&lt;/button&gt;
-		&lt;button class=&quot;monospace&quot;&gt;Monospace&lt;/button&gt;
-		&lt;button class=&quot;cursive&quot;&gt;Cursive&lt;/button&gt;
+		&lt;span&gt;2. Font&lt;/span&gt;
+		&lt;button class=&quot;serif-btn&quot;&gt;Serif&lt;/button&gt;
+		&lt;button class=&quot;mono-btn&quot;&gt;Monospace&lt;/button&gt;
 	&lt;/div&gt;
 
 	&lt;div class=&quot;controls&quot;&gt;
-		&lt;span&gt;Size:&lt;/span&gt;
-		&lt;button class=&quot;smaller&quot;&gt;Smaller&lt;/button&gt;
-		&lt;button class=&quot;bigger&quot;&gt;Bigger&lt;/button&gt;
+		&lt;span&gt;3. Size&lt;/span&gt;
+		&lt;button class=&quot;smaller-btn&quot;&gt;Smaller&lt;/button&gt;
+		&lt;button class=&quot;bigger-btn&quot;&gt;Bigger&lt;/button&gt;
 	&lt;/div&gt;
 
 	&lt;div class=&quot;controls&quot;&gt;
-		&lt;span&gt;Color:&lt;/span&gt;
-		&lt;button class=&quot;invert&quot;&gt;Invert&lt;/button&gt;
-	&lt;/div&gt;
-
-	&lt;div class=&quot;labels&quot;&gt;
-		&lt;p id=&quot;fontLabel&quot;&gt;sans-serif&lt;/p&gt;
-		&lt;p id=&quot;sizeLabel&quot;&gt;100px&lt;/p&gt;
+		&lt;span&gt;4. Color&lt;/span&gt;
+		&lt;button class=&quot;invert-btn&quot;&gt;Invert&lt;/button&gt;
 	&lt;/div&gt;
 
 	&lt;div id=&quot;specimen&quot;&gt;Aa&lt;/div&gt;
@@ -402,19 +395,14 @@ body {
 	margin-bottom: 10px;
 }
 .controls span {
-	width: 60px;
+	width: 70px;
 }
 .controls button {
 	font-size: 16px;
 	padding: 5px 10px;
 }
-.labels {
-	display: flex;
-	gap: 20px;
-	margin: 30px 0px;
-	opacity: 0.5;
-}
 #specimen {
+	margin-top: 30px;
 	font-size: 100px;
 	line-height: 1.1;
 }
@@ -426,134 +414,107 @@ body {
 }
 .flash {
 	color: red;
-}</textarea><textarea class="demo-file" data-name="script.js" data-lang="javascript" hidden>// ——————————————————————
-// TARGETING ELEMENTS
-// ——————————————————————
-
-// These are targeted outside of any function,
-// so every function below can use them
-let body = document.querySelector(&quot;body&quot;);
-let title = document.querySelector(&quot;#title&quot;);
+}</textarea><textarea class="demo-file" data-name="script.js" data-lang="javascript" hidden>// The specimen is used in every section, so it’s targeted up here
 let specimen = document.querySelector(&quot;#specimen&quot;);
-let fontLabel = document.querySelector(&quot;#fontLabel&quot;);
-let sizeLabel = document.querySelector(&quot;#sizeLabel&quot;);
-
-// Text buttons
-let textBtn1 = document.querySelector(&quot;.text-1&quot;);
-let textBtn2 = document.querySelector(&quot;.text-2&quot;);
-let textBtn3 = document.querySelector(&quot;.text-3&quot;);
-
-// Font buttons
-let serifBtn = document.querySelector(&quot;.serif&quot;);
-let sansSerifBtn = document.querySelector(&quot;.sans-serif&quot;);
-let monospaceBtn = document.querySelector(&quot;.monospace&quot;);
-let cursiveBtn = document.querySelector(&quot;.cursive&quot;);
-
-// Size buttons
-let smallerBtn = document.querySelector(&quot;.smaller&quot;);
-let biggerBtn = document.querySelector(&quot;.bigger&quot;);
-
-// Color buttons
-let invertBtn = document.querySelector(&quot;.invert&quot;);
 
 
 
 // ——————————————————————
-// VARIABLES
+// 1. CHANGE THE TEXT
+// This section is already done! Use it as an example for the others
 // ——————————————————————
 
-// The current font size (a number, not a string!)
-let fontSize = 100;
+let wordBtn = document.querySelector(&quot;.word-btn&quot;);
+let sentenceBtn = document.querySelector(&quot;.sentence-btn&quot;);
 
-
-
-// ——————————————————————
-// FUNCTIONS
-// ——————————————————————
-
-// Change the specimen to whatever text we pass in
 function changeText(newText) {
 	specimen.textContent = newText;
 }
 
-// Change the specimen’s font family and show its name in fontLabel
-function changeFont(fontFamily) {
-	specimen.style.fontFamily = fontFamily;
-	fontLabel.textContent = fontFamily;
-}
-
-// Make the specimen bigger or smaller by some amount
-// Positive numbers make it bigger, negative numbers make it smaller
-function changeSize(amount) {
-	fontSize = fontSize + amount;
-	specimen.style.fontSize = fontSize + &quot;px&quot;;
-	sizeLabel.textContent = fontSize + &quot;px&quot;;
-}
-
-// Swap the text and background colors
-function invert() {
-	body.classList.toggle(&quot;inverted&quot;);
-}
-
-// Make the title flash
-function flash() {
-	title.classList.toggle(&quot;flash&quot;);
-}
-
-
-
-// ——————————————————————
-// EVENTS
-// ——————————————————————
-
-// Text buttons
-textBtn1.addEventListener('click', function() {
-	changeText(&quot;Aa&quot;);
-});
-textBtn2.addEventListener('click', function() {
+wordBtn.addEventListener('click', function() {
 	changeText(&quot;Hamburgefonstiv&quot;);
 });
-textBtn3.addEventListener('click', function() {
+
+sentenceBtn.addEventListener('click', function() {
 	changeText(&quot;The quick brown fox jumps over the lazy dog&quot;);
 });
 
-// Font buttons
+
+
+// ——————————————————————
+// 2. CHANGE THE FONT
+// ——————————————————————
+
+let serifBtn = document.querySelector(&quot;.serif-btn&quot;);
+let monoBtn = document.querySelector(&quot;.mono-btn&quot;);
+
+function changeFont(newFont) {
+	specimen.style.fontFamily = newFont;
+}
+
 serifBtn.addEventListener('click', function() {
 	changeFont(&quot;serif&quot;);
 });
-sansSerifBtn.addEventListener('click', function() {
-	changeFont(&quot;sans-serif&quot;);
-});
-monospaceBtn.addEventListener('click', function() {
+
+monoBtn.addEventListener('click', function() {
 	changeFont(&quot;monospace&quot;);
 });
-cursiveBtn.addEventListener('click', function() {
-	changeFont(&quot;cursive&quot;);
-});
 
-// Size buttons
-smallerBtn.addEventListener('click', function() {
-	changeSize(-10);
-});
+
+
+// ——————————————————————
+// 3. CHANGE THE SIZE
+// ——————————————————————
+
+let smallerBtn = document.querySelector(&quot;.smaller-btn&quot;);
+let biggerBtn = document.querySelector(&quot;.bigger-btn&quot;);
+
+// The current font size, as a number
+let fontSize = 100;
+
+function changeSize(amount) {
+	fontSize = fontSize + amount;
+	specimen.style.fontSize = fontSize + &quot;px&quot;;
+}
+
 biggerBtn.addEventListener('click', function() {
 	changeSize(10);
 });
 
-// Color buttons
-// No argument, so we can pass in the function directly
+smallerBtn.addEventListener('click', function() {
+	changeSize(-10);
+});
+
+
+
+// ——————————————————————
+// 4. INVERT THE COLORS
+// ——————————————————————
+
+let body = document.querySelector(&quot;body&quot;);
+let invertBtn = document.querySelector(&quot;.invert-btn&quot;);
+
+function invert() {
+	body.classList.toggle(&quot;inverted&quot;);
+}
+
 invertBtn.addEventListener('click', invert);
 
 
 
 // ——————————————————————
-// TIMING
+// 5. TIMING
 // ——————————————————————
+
+let title = document.querySelector(&quot;#title&quot;);
 
 setTimeout(function() {
 	title.textContent = &quot;Welcome to my type specimen!&quot;;
 }, 3000);
 
-setInterval(flash, 1000);</textarea></div>
+setInterval(function() {
+	title.classList.toggle(&quot;flash&quot;);
+}, 1000);</textarea></div>
 <script type="application/json" id="demo-notes"></script>
 <script type="application/json" id="demo-config">{"panels":{"info":true,"code":true,"preview":true,"console":true},"settings":{"wrap":null,"syntax":null,"autoclose":null,"autocomplete":null,"warnings":null,"zoom":true},"lock":[],"notesExpanded":false}</script>
 <script>
