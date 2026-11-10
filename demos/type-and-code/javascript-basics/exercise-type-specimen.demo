@@ -162,12 +162,12 @@ let smallerBtn = document.querySelector(".smaller-btn");
 let biggerBtn = document.querySelector(".bigger-btn");
 
 // The current font size, as a number
-let fontSize = 100;
+let currentSize = 100;
 
 function changeSize(amount) {
-	fontSize = fontSize + amount;
-	// TODO: set the specimen’s font size to fontSize
-	// Hint: CSS needs units, so add "px" to the end, like this: fontSize + "px"
+	currentSize = currentSize + amount;
+	// TODO: set the specimen’s font size to currentSize
+	// Hint: CSS needs units, so add "px" to the end, like this: currentSize + "px"
 	
 }
 
