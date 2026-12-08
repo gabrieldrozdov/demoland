@@ -1,0 +1,115 @@
+=== TITLE ===
+The final weekly challenge!
+=== CONFIG ===
+{
+	"allowAdd": true,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>T+C Week 12</title>
+		
+		<!-- CSS is in this file -->
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+
+		<!-- Visible HTML -->
+		<div class="container">
+			
+		</div>
+
+		<!-- JavaScript is in this file -->
+		<script src="script.js"></script>
+	</body>
+</html>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Write your CSS here! */
+body {
+	font-family: sans-serif;
+	background-color: white;
+}
+.container {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	padding: 20px;
+}
+=== FILE script.js ===
+// return a random float in a given range
+function randomFloatInRange(min, max) {
+	let randomFloat = Math.random(); // decimal between 0–1
+	let range = max-min; // total possible range of numbers
+	let adjustedNumber = (randomFloat*range) + min; // converting the random number to the correct range
+	
+	return adjustedNumber
+}
+
+// return a random integer in a given range
+function randomIntegerInRange(min, max) {
+	let randomFloat = Math.random(); // decimal between 0–1
+	let range = max-min; // total possible range of numbers
+	let adjustedNumber = (randomFloat*range) + min; // converting the random number to the correct range
+	let roundedNumber = Math.round(adjustedNumber); // one extra line for rounding to the nearest integer
+	
+	return roundedNumber
+}
+
+//———————————————————————————————
+
+// THIS IS ALREADY FINISHED!
+// a function that generates a random number of elements
+
+function generatePage() {
+
+	let container = document.querySelector('div');
+	let totalElements = randomIntegerInRange(50, 300);
+	
+	for (let i=0; i<totalElements; i++) {
+		let newElement = document.createElement('div');
+		newElement.textContent = i;
+		container.appendChild(newElement);
+	}
+}
+
+generatePage();
+
+//———————————————————————————————
+
+// TODO: FINISH THIS FUNCTION!
+
+function goRando() {
+
+	let elements = document.querySelectorAll(".container div");
+
+	// TODO: write a loop that changes a CSS property for all elements to a random value
+	
+}
+
+setInterval(goRando, 500);

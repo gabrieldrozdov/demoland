@@ -1,0 +1,98 @@
+=== TITLE ===
+Then the CSS
+=== CONFIG ===
+{
+	"allowAdd": true,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>T+C Week 12</title>
+		
+		<!-- CSS is in this file -->
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+
+		<!-- Visible HTML -->
+		<div class="container">
+			<div>A</div>
+			<div>B</div>
+			<div>C</div>
+			<div>D</div>
+			<div>E</div>
+			<div>F</div>
+			<div>G</div>
+			<div>H</div>
+			<div>I</div>
+			<div>J</div>
+			<div>K</div>
+			<div>L</div>
+			<div>M</div>
+			<div>N</div>
+			<div>O</div>
+			<div>P</div>
+			<div>Q</div>
+			<div>R</div>
+			<div>S</div>
+			<div>T</div>
+			<div>U</div>
+			<div>V</div>
+			<div>W</div>
+			<div>X</div>
+			<div>Y</div>
+			<div>Z</div>
+		</div>
+
+		<!-- JavaScript is in this file -->
+		<script src="script.js"></script>
+	</body>
+</html>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Write your CSS here! */
+body {
+	font-family: sans-serif;
+	background-color: white;
+}
+.container {
+	width: 100vw;
+	height: 100vh;
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+	grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+	transition: 1s;
+}
+.container div {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: 1s;
+}
+=== FILE script.js ===
+

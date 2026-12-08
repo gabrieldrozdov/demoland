@@ -1,0 +1,136 @@
+=== TITLE ===
+Randomizing a random element
+=== CONFIG ===
+{
+	"allowAdd": true,
+	"notesExpanded": false,
+	"panels": {
+		"info": true,
+		"code": true,
+		"preview": true,
+		"console": true
+	},
+	"settings": {
+		"wrap": null,
+		"syntax": null,
+		"autoclose": null,
+		"autocomplete": null,
+		"warnings": null,
+		"zoom": true
+	},
+	"lock": []
+}
+=== FILE index.html ===
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>T+C Week 12</title>
+		
+		<!-- CSS is in this file -->
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+
+		<!-- Visible HTML -->
+		<div class="container">
+			<div>A</div>
+			<div>B</div>
+			<div>C</div>
+			<div>D</div>
+			<div>E</div>
+			<div>F</div>
+			<div>G</div>
+			<div>H</div>
+			<div>I</div>
+			<div>J</div>
+			<div>K</div>
+			<div>L</div>
+			<div>M</div>
+			<div>N</div>
+			<div>O</div>
+			<div>P</div>
+			<div>Q</div>
+			<div>R</div>
+			<div>S</div>
+			<div>T</div>
+			<div>U</div>
+			<div>V</div>
+			<div>W</div>
+			<div>X</div>
+			<div>Y</div>
+			<div>Z</div>
+		</div>
+
+		<!-- JavaScript is in this file -->
+		<script src="script.js"></script>
+	</body>
+</html>
+=== FILE style.css ===
+/* Default CSS styling overrides */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Write your CSS here! */
+body {
+	font-family: sans-serif;
+	background-color: white;
+}
+.container {
+	width: 100vw;
+	height: 100vh;
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+	grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+	transition: 1s;
+}
+.container div {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: 1s;
+}
+=== FILE script.js ===
+// return a random float in a given range
+function randomFloatInRange(min, max) {
+	let randomFloat = Math.random(); // decimal between 0–1
+	let range = max-min; // total possible range of numbers
+	let adjustedNumber = (randomFloat*range) + min; // converting the random number to the correct range
+	
+	return adjustedNumber
+}
+
+// return a random integer in a given range
+function randomIntegerInRange(min, max) {
+	let randomFloat = Math.random(); // decimal between 0–1
+	let range = max-min; // total possible range of numbers
+	let adjustedNumber = (randomFloat*range) + min; // converting the random number to the correct range
+	let roundedNumber = Math.round(adjustedNumber); // one extra line for rounding to the nearest integer
+	
+	return roundedNumber
+}
+
+// get a random element
+function randomElement() {
+	let elements = document.querySelectorAll(".container div"); // an array of all elements
+	let randomIndexFloat = Math.random()*elements.length; // get an unrounded random index
+	let randomIndex = Math.floor(randomIndexFloat); // round the index down always
+	let element = elements[randomIndex]; // get the element at the associated index
+	
+	return element
+}
+
+// let’s randomize a single randomly selected element
+function goRando() {
+	let element = randomElement();
+	let randomSize = randomFloatInRange(10, 200);
+	element.style.fontSize = randomSize + "px";
+}
+
+setInterval(goRando, 500);
+
+// how would we randomize every letter at the same time?

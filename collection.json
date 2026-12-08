@@ -608,7 +608,6 @@
 					"id": "generative-type",
 					"title": "Generative type",
 					"description": "Let’s make type that’s different every time!",
-					"hidden": true,
 					"demos": [
 						{
 							"id": "javascript-can-bring-type-to-life",
@@ -741,7 +740,6 @@
 					"id": "type-in-motion",
 					"title": "Type in motion",
 					"description": "Let’s make type move!",
-					"hidden": true,
 					"demos": [
 						{
 							"id": "javascript-can-make-type-move",
@@ -847,37 +845,63 @@
 							"id": "exercise-typing-machine",
 							"title": "Exercise: typing machine",
 							"file": "demos/type-and-code/type-in-motion/exercise-typing-machine.demo"
-						}
-					]
-				},
-				{
-					"id": "type-and-data",
-					"title": "Type and data",
-					"description": "Let’s make type from data!",
-					"hidden": true,
-					"demos": [
+						},
 						{
 							"id": "exercise-typing-machine-solution",
 							"title": "Exercise: typing machine (solution)",
-							"file": "demos/type-and-code/type-and-data/exercise-typing-machine-solution.demo"
-						},
-						{
-							"id": "coming-soon",
-							"title": "Coming soon",
-							"file": "demos/type-and-code/type-and-data/coming-soon.demo"
+							"file": "demos/type-and-code/type-in-motion/exercise-typing-machine-solution.demo"
 						}
 					]
 				},
 				{
-					"id": "making-tools",
-					"title": "Making tools",
-					"description": "Let’s make tools for type!",
-					"hidden": true,
+					"id": "week-12",
+					"title": "Week 12",
+					"description": "",
 					"demos": [
 						{
-							"id": "coming-soon",
-							"title": "Coming soon",
-							"file": "demos/type-and-code/making-tools/coming-soon.demo"
+							"id": "the-final-product",
+							"title": "The final product",
+							"file": "demos/type-and-code/week-12/the-final-product.demo"
+						},
+						{
+							"id": "just-the-html",
+							"title": "Just the HTML",
+							"file": "demos/type-and-code/week-12/just-the-html.demo"
+						},
+						{
+							"id": "then-the-css",
+							"title": "Then the CSS",
+							"file": "demos/type-and-code/week-12/then-the-css.demo"
+						},
+						{
+							"id": "adding-randomization-functions",
+							"title": "Adding randomization functions",
+							"file": "demos/type-and-code/week-12/adding-randomization-functions.demo"
+						},
+						{
+							"id": "randomizing-one-element",
+							"title": "Randomizing one element",
+							"file": "demos/type-and-code/week-12/randomizing-one-element.demo"
+						},
+						{
+							"id": "randomizing-a-random-element",
+							"title": "Randomizing a random element",
+							"file": "demos/type-and-code/week-12/randomizing-a-random-element.demo"
+						},
+						{
+							"id": "randomizing-all-elements",
+							"title": "Randomizing all elements",
+							"file": "demos/type-and-code/week-12/randomizing-all-elements.demo"
+						},
+						{
+							"id": "having-some-fun",
+							"title": "Having some fun",
+							"file": "demos/type-and-code/week-12/having-some-fun.demo"
+						},
+						{
+							"id": "the-final-weekly-challenge",
+							"title": "The final weekly challenge!",
+							"file": "demos/type-and-code/week-12/the-final-weekly-challenge.demo"
 						}
 					]
 				}
